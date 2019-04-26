@@ -1,10 +1,10 @@
 {
   "name": "quarter",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Building and Publishing a React Based Electron App From Scratch",
   "private": false,
   "author": "Dan McKeown <d@sf3am.com",
-  "license": "MIT",
+  "license": "ISC",
   "homepage": "./",
   "main": "public/electron.js",
   "keywords": [
@@ -18,7 +18,7 @@
     
     "start": "concurrently \"cross-env BROWSER=none yarn react-scripts start\" \"wait-on http://localhost:3000 && electron .\"",
     "pack": "electron-builder --dir",
-    "dist": "npx build --x64 --macos --win --linux --c.extraMetadata.main=build/electron.js -p always"
+    "dist": "npx build --x64 --macos --c.extraMetadata.main=build/electron.js -p always"
   },
   "dependencies": {
     "electron-is-dev": "^0.3.0",
@@ -42,7 +42,7 @@
   "build": {
     "appId": "com.your-domain",
     "compression": "normal",
-    "productName": "Example",
+    "productName": "Quarter",
     "directories": {
       "buildResources": "build",
       "output": "dist"
@@ -82,7 +82,7 @@
         "snap",
         "AppImage"
       ],
-      "description": "Example",
+      "description": "web-desktop app",
       "category": "Network;Feed",
       "publish": {
         "provider": "s3",
