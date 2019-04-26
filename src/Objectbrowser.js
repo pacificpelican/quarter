@@ -53,7 +53,7 @@ class Objectbrowser extends Component {
     console.log(newdataString);
 
     let dest =
-      "/api/1/saveobjectdata/db/" +
+      "http://localhost:3011/api/1/saveobjectdata/db/" +
       db +
       "/obj/" +
       objectTo +

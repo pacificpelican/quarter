@@ -1,6 +1,6 @@
 {
   "name": "quarter",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Building and Publishing a React Based Electron App From Scratch",
   "private": false,
   "author": "Dan McKeown <d@sf3am.com",
@@ -17,7 +17,7 @@
     "build": "react-scripts build",
     "start": "concurrently \"cross-env BROWSER=none yarn react-scripts start\" \"wait-on http://localhost:3000 && electron .\"",
     "pack": "electron-builder --dir",
-    "dist": "npx build --x64 --macos --c.extraMetadata.main=build/electron.js -p always"
+    "dist": "npx build --x64 --macos --win --linux --c.extraMetadata.main=build/electron.js -p always"
   },
   "dependencies": {
     "electron-is-dev": "^0.3.0",
