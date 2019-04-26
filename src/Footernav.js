@@ -1,6 +1,7 @@
 //  seis copyright 2017-2019
 //  Footernav.js
 //  via apple-picker, mlBench, and danmckeown.info #5
+import React from "react";
 export default () => (
   <footer id="deskFooter">
     powered by{" "}
