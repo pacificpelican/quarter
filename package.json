@@ -1,7 +1,7 @@
 {
   "name": "quarter",
-  "version": "0.4.2",
-  "description": "Building and Publishing a React Based Electron App From Scratch",
+  "version": "0.4.3",
+  "description": "electron-builder and create-react-app desktop app scaffold",
   "private": false,
   "author": "Dan McKeown <d@sf3am.com",
   "license": "ISC",
@@ -57,11 +57,6 @@
         "dmg",
         "mas"
       ],
-      "publish": {
-        "provider": "s3",
-        "bucket": "example-releases",
-        "path": "releases"
-      },
       "category": "public.app-category.news"
     },
     "mas": {
@@ -71,12 +66,7 @@
     },
     "win": {
       "target": "nsis",
-      "icon": "assets/icon.ico",
-      "publish": {
-        "provider": "s3",
-        "bucket": "example-releases",
-        "path": "releases"
-      }
+      "icon": "assets/icon.ico"
     },
     "linux": {
       "icon": "assets/icon.png",
@@ -85,12 +75,7 @@
         "AppImage"
       ],
       "description": "web-desktop app",
-      "category": "Network;Feed",
-      "publish": {
-        "provider": "s3",
-        "bucket": "example-releases",
-        "path": "releases"
-      }
+      "category": "Network;Feed"
     }
   },
   "browserslist": {
