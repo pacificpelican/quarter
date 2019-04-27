@@ -1,6 +1,6 @@
 {
   "name": "quarter",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Building and Publishing a React Based Electron App From Scratch",
   "private": false,
   "author": "Dan McKeown <d@sf3am.com",
@@ -42,9 +42,9 @@
     "wait-on": "~3.2.0"
   },
   "build": {
-    "appId": "com.danieljmckeown",
+    "appId": "com.danieljmckeown.quarter",
     "compression": "normal",
-    "productName": "Quarter",
+    "productName": "a desktop object browsing tool powered by seis",
     "directories": {
       "buildResources": "build",
       "output": "dist"
