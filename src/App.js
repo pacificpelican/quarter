@@ -12,8 +12,8 @@ function App() {
     <React.Fragment>
       <br />
       <Tabs>
-        <TabList>
-          <Tab>Onjectbrowser</Tab>
+        <TabList id="toplist">
+          <Tab>Objectbrowser</Tab>
           <Tab>Spiral</Tab>
           <Tab>Desk</Tab>
           <Tab>Spiralviewer</Tab>
@@ -34,7 +34,19 @@ function App() {
           </TabPanel>
         </TabPanels>
       </Tabs>
-
+      <style jsx global>{`
+          #toplist button {
+            font-family: Futura, "Ubuntu", "Lucida Grande", "Roboto", Helvetica,
+              sans-serif;
+            background: #ddeaff;
+            width: calc(9vw + 5px);
+            padding-left: calc(3px + 1vw);
+            padding-right: calc(1px + 1vw);
+            padding-top: calc(1px + 0.8vw);
+            padding-bottom: calc(1px + 0.6vw);
+            margin-right: calc(1px + 1vw);
+          }
+        `}</style>
     </React.Fragment>
   );
 }

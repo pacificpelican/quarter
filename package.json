@@ -1,6 +1,6 @@
 {
   "name": "quarter",
-  "version": "0.4.3",
+  "version": "0.4.5",
   "description": "electron-builder and create-react-app desktop app scaffold",
   "private": false,
   "author": "Dan McKeown <d@sf3am.com",

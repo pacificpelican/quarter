@@ -4,7 +4,8 @@
 
 *by [Dan McKeown & pacificIO](https://pacificio.com) copyright 2019 Licensed under ISC Liceense*
 
-[![danmckeownlogo](./public/dm.png](http://danmckeown.info)
+[![danmckeownlogo](public/dm.png)](http://danmckeown.info)
+
 ---
 
 <aside id="quarter-app-logo-concept">
