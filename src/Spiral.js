@@ -4,6 +4,9 @@
 import React, { Component } from "react";
 import Headernav from "./Headernav";
 
+const loki = require("lokijs");
+const locatorScale = 10000000;
+
 export default class Spiral extends Component {
   state = {
     note: 'default'
@@ -24,36 +27,54 @@ export default class Spiral extends Component {
     objectTo = "notes",
     db = "spiraldb"
   ) => {
+
     console.log("new data to be written");
     console.log(newdata);
 
-    let newdataString = encodeURIComponent(JSON.stringify(newdata));
 
-    console.log(newdataString);
+    const AccountsDB = new loki(__dirname + "/db/" + db + ".json", {
+      env: 'BROWSER'
+    });
+      
+      const theParam = objectTo.toString();
+      let newData = newdata;
 
-    let dest =
-      "http://localhost:3011/api/1/saveobjectdatashallow/db/" +
-      db +
-      "/obj/" +
-      objectTo +
-      "/newdata/" +
-      newdataString;
+      AccountsDB.loadDatabase({}, function() {
+        let _collection = AccountsDB.getCollection(theParam);
 
-    console.log("fetch save request: " + dest);
-    fetch(dest, { method: "post" })
-      .then(function (response) {
-        if (response.ok) {
-          console.log("response ok");
-
-          return response.json();
+        if (!_collection) {
+          console.log(
+            "Collection %s does not exist. Creating ... 🎮",
+            theParam
+          );
+          _collection = AccountsDB.addCollection(theParam);
         } else {
-          throw new Error(response.Error);
+          console.log("collection exists");
         }
-      })
-      .then(function (myReturn) {
-        console.log(myReturn);
+
+        console.log("about to add tuple");
+        console.log(newData);
+        // let serverObject = JSON.parse(newData);
+        // //  serverObject = JSON.parse(serverObject);
+        // console.log(serverObject);
+
+        let dbObject = Object.assign(newData, {
+          locator: Math.floor(Math.random() * locatorScale + 1),
+          created_at_time: Date.now()
+        });
+
+        console.log("tuple to save");
+        console.log(dbObject);
+
+        _collection.insertOne(dbObject);
+
+        console.log("saving to database: " + newData);
+        AccountsDB.saveDatabase();
+
+        let homeLink = "<a href='../../..'>Home</a>";
+        console.log(Object.assign({}, { result: "record created" }));
       });
-  };
+  }
   render() {
     return(
       <React.Fragment>

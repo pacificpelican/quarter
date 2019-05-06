@@ -16,6 +16,9 @@ import eqSet from "./eqset";
 
 import reloadOnce from "./reloadOnce";
 
+const loki = require("lokijs");
+const convertObj = require("object-array-converter");
+
 class Desk extends Component {
   state = {
     Ok: true,
@@ -35,25 +38,37 @@ class Desk extends Component {
   }
 
   runDBlookup(dbOBJ, db = 'seisdb') {
-    let that = this;
-    let dest = "http://localhost:3011/api/1/getdbdata/db/" + db + "/object/" + dbOBJ;
-    console.log("FETCH REQUEST URL:")
-    console.log(dest);
-    fetch(dest, {})
-      .then(function (response) {
-        if (response.ok) {
-          for (var e in response.json) {
-            console.log(e);
-          }
+    var apiDataDB = {};
+ 
+    const AccountsDB = new loki(__dirname + "/db/" + db + ".json", {
+      env: 'BROWSER'
+    });
+    //console.log(req.params);
+    const theParam = dbOBJ.toString();
+    //let newData = req.params.newdata;
 
-          return response.json();
-        }
-        throw new Error("Network did not respond.");
-        return response.blob();
-      })
-      .then(function (myReturn) {
-        that.setState({ dbdata: myReturn, dbdataArr: myReturn });
-      });
+    const that = this;
+    AccountsDB.loadDatabase({}, function() {
+      let _collection = AccountsDB.getCollection(theParam);
+
+      if (!_collection) {
+        console.log("Collection %s does not exist. Creating ... 🎮", theParam);
+        _collection = AccountsDB.addCollection(theParam);
+      } else {
+        console.log("collection exists");
+      }
+
+      let retData = _collection.find();
+      console.log(retData);
+      //console.log(newData);
+      apiDataDB = retData;
+
+      let respObj = Object.assign({}, apiDataDB);
+      let respArr = convertObj.toArray(respObj);
+      
+      that.setState({ dbdata: respArr, dbdataArr: respArr })
+
+    });
   }
 
   goBack() {

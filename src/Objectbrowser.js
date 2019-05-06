@@ -9,6 +9,9 @@ import Errorboundary from "./Errorboundary";
 
 import reloadOnce from "./reloadOnce";
 
+const loki = require("lokijs");
+const locatorScale = 10000000;
+
 class Objectbrowser extends Component {
   state = {
     userObjectAsk: "seis",
@@ -37,44 +40,61 @@ class Objectbrowser extends Component {
 
     filteredObject = this.state.dbdataArr;
     console.log(filteredObject.toString());
-    this.saveObjectToDatabase(this.state.userObjectAsk, filteredObject, this.state.dbName);
+    this.saveObjectToDatabase(filteredObject, this.state.userObjectAsk, this.state.dbName);
   };
 
   saveObjectToDatabase = (
-    objectTo = "seis",
-    newdata = "{data: 'none'}",
-    db = "seisdb"
+    newdata = "{data: 'none', savedAt: 'null'}",
+    objectTo = "notes",
+    db = "spiraldb"
   ) => {
+
     console.log("new data to be written");
     console.log(newdata);
 
-    let newdataString = encodeURIComponent(JSON.stringify(newdata));
+    const AccountsDB = new loki(__dirname + "/db/" + db + ".json", {
+      env: 'BROWSER'
+    });
+      
+      const theParam = objectTo.toString();
+      let newData = newdata;
 
-    console.log(newdataString);
+      AccountsDB.loadDatabase({}, function() {
+        let _collection = AccountsDB.getCollection(theParam);
 
-    let dest =
-      "http://localhost:3011/api/1/saveobjectdata/db/" +
-      db +
-      "/obj/" +
-      objectTo +
-      "/newdata/" +
-      newdataString.toString();
-
-    console.log("fetch save request: " + dest);
-    fetch(dest, { method: "post" })
-      .then(function (response) {
-        if (response.ok) {
-          console.log("response ok");
-
-          return response.json();
+        if (!_collection) {
+          console.log(
+            "Collection %s does not exist. Creating ... 🎮",
+            theParam
+          );
+          _collection = AccountsDB.addCollection(theParam);
         } else {
-          throw new Error(response.Error);
+          console.log("collection exists");
         }
-      })
-      .then(function (myReturn) {
-        console.log(myReturn);
+
+        console.log("about to add tuple");
+        console.log(newData);
+        let serverObject = JSON.parse(newData);
+        // //  serverObject = JSON.parse(serverObject);
+        // console.log(serverObject);
+
+        let dbObject = Object.assign(serverObject, {
+          locator: Math.floor(Math.random() * locatorScale + 1),
+          created_at_time: Date.now()
+        });
+
+        console.log("tuple to save");
+        console.log(dbObject);
+
+        _collection.insertOne(dbObject);
+
+        console.log("saving to database: " + newData);
+        AccountsDB.saveDatabase();
+
+        let homeLink = "<a href='../../..'>Home</a>";
+        console.log(Object.assign({}, { result: "record created" }));
       });
-  };
+  }
 
   handlecValueChange(event) {
     let capturedVal = event.target.value;
