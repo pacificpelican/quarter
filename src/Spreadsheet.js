@@ -3,7 +3,7 @@
 //  via mlBench & danmckeown.info
 import React, { Component } from "react";
 
-import SpreadsheetCoreRecursiveClick from "./SpreadsheetCoreRecursiveClick";
+import SpreadsheetCoreRecursiveClick from "./SpreadsheetCoreRecursiveEmbed";
 
 function noTrueArraysMan(objArr) {
   let returnArr = [];
