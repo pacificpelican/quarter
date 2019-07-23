@@ -3,9 +3,9 @@
 //  mlBench & danmckeown.info
 import React, { Component } from "react";
 
-import { Link } from "react-router-dom";
+//  import { Link } from "react-router-dom";
 
-import Delete from "./Delete";
+import Delete from "./Delete2";
 
 let lastkey = null;
 
@@ -104,7 +104,7 @@ class SpreadsheetCoreRecursiveClick extends Component {
                     >
                       {valArr[i] + " "}
                     </a>{" "}
-                    <Link
+                    {/* <Link
                       href={{
                         pathname: "/View",
                         query: {
@@ -115,12 +115,12 @@ class SpreadsheetCoreRecursiveClick extends Component {
                       }}
                     >
                       <a>🏤</a>
-                    </Link>{" "}
-                    <a
+                    </Link>{" "} */}
+                    {/* <a
                       href={`/Delete/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}
                     >
                       ❌
-                    </a>
+                    </a> */}
                     {/* <span href="#" onClick={this.delete}></span> */}
                     {/* <Link to={`/Delete/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}>❌</Link> */}
                     <Delete tuple={lastkey} table={theTable} store={theStore} />

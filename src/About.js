@@ -10,7 +10,7 @@ export default function () {
         an accounting app for small business
       </h6>
       <section id="dan">
-        created by <a href="http://danmckeown.info">Dan McKeown</a>
+        created by <a href="http://danmckeown.info">Dan McKeown</a>, copyright 2019
       </section>
       <section id="beta">
         Currently this is pre-release software.  This app is being tested and developed and may change significantly both in API and design.  Not currently for use with production data.

@@ -27,6 +27,12 @@ import Accountsreceivableform from "./Accountsreceivableform";
 import Accountsreceivablechart from "./Accountsreceivablechart";
 import Invoiceform from "./Invoiceform";
 import Invoicechart from "./Invoicechart";
+import Objectbrowser from "./Objectbrowser";
+import Spiral from "./Spiral";
+import Desk from "./Desk";
+import Edit from "./Edit";
+import Delete from "./Delete";
+import Settings from "./Settings";
 
 function Tabspage() {
   return (
@@ -58,6 +64,12 @@ function Tabspage() {
           <Tab>A/R 📊</Tab>
           <Tab>Invoices 🖊️</Tab>
           <Tab>Invoices 📊</Tab>
+          <Tab>Objectbrowser</Tab>
+          <Tab>Desk</Tab>
+          <Tab>Spiral</Tab>
+          <Tab>Edit</Tab>
+          <Tab>Delete</Tab>
+          <Tab>Settings</Tab>
         </TabList>
 
         <TabPanels>
@@ -132,6 +144,24 @@ function Tabspage() {
           </TabPanel>
           <TabPanel>
             <Invoicechart />
+          </TabPanel>
+          <TabPanel>
+            <Objectbrowser />
+          </TabPanel>
+          <TabPanel>
+            <Desk />
+          </TabPanel>
+          <TabPanel>
+            <Spiral />
+          </TabPanel>
+          <TabPanel>
+            <Edit />
+          </TabPanel>
+          <TabPanel>
+            <Delete />
+          </TabPanel>
+          <TabPanel>
+            <Settings />
           </TabPanel>
         </TabPanels>
       </Tabs>

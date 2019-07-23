@@ -19,17 +19,17 @@ export default class Textframe extends Component {
           <li><p id="sym">🥝🔪</p></li>
           <li id="homelink"><Homelink /></li>
           <li id="file-link"><a onClick={this.reloadOnce} href="#">Refresh()</a></li>
-          <li id="file-link"><a href="/Objectbrowser">Objectbrowser</a></li>
+          {/* <li id="file-link"><a href="/Objectbrowser">Objectbrowser</a></li>
           <li id="file-link"><a href="/Desk">Desk</a></li>
           <li id="file-link"><a href="/Spiral">Spiral</a></li>
-          <li id="file-link"><a href="/Settings">Settings</a></li>
+          <li id="file-link"><a href="/Settings">Settings</a></li> */}
         </ul>
         <section id="content-section">
 
         </section>
         <style>{`
             div#ladder {
-              height: calc(20px + 15vh);
+              height: calc(10px + 10vh);
             }
             div.pear-content {
               font-family: 'Hack', 'Fira Code', 'Menlo', monospace;

@@ -14,7 +14,6 @@ createWindow = () => {
         titleBarStyle: 'hidden',
         webPreferences: {
             nodeIntegration: false,
-            preload: __dirname + '/preload.js',
             webSecurity: false
         },
         height: 860,

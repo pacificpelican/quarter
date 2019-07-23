@@ -21,18 +21,7 @@ import Splash from "./Splash";
 
 function App() {
   return (
-    <Router>   
-        <Route component={Splash} path="/" />                    
-        <Route component={AllTabs} path="/tabs" />               
-        <Route component={Objectbrowser} path="/Objectbrowser" />            
-        <Route component={Desk} path="/Desk" />           
-        <Route component={Spiral} path="/Spiral" />  
-        <Route component={Delete} path="Delete" /> 
-        <Route component={Delete} path="Delete/:tuple/:val/:store/:table/:objprop" /> 
-        <Route component={Edit} path="Edit" />
-        <Route component={Edit} path="Edit/:tuple/:val/:store/:table/:objprop" />
-        <Route component={Settings} path="/Settings" />
-    </Router>
+    <AllTabs />
   )
 }
 

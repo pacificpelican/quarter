@@ -25,11 +25,11 @@ export default class Settings extends Component {
   render() {
     return (
       <div id="basicComponentDiv">
-        <Support />
         <Textframe />
         <article id="no-settings-message">
           <span id="the-date" />
         </article>
+        <Support />
         <p>
           <img src={quarterLogo} id="qLogo" alt="Quarter Logo" />
         </p>
