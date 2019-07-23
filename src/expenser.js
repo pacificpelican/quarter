@@ -223,11 +223,11 @@ export default class Revenant extends Component {
                   <option value={null}>none</option>
                   {this.state.receivablesArray.map(function(interVal) {
                     console.log(
-                      "interVal.value[0].creditor: " + interVal.value[0].creditor
+                      "interVal.value.creditor: " + interVal.value.creditor
                     );
                     return (
-                      <option value={interVal.value[0].locator}>
-                        {interVal.value[0].creditor} {interVal.value[0].date}
+                      <option value={interVal.value.locator}>
+                        {interVal.value.creditor} {interVal.value.date}
                       </option>
                     );
                   })}

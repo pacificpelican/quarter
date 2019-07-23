@@ -230,11 +230,11 @@ export default class Interacter extends Component {
                   <option value={null}>none</option>
                   {this.state.prospectsArray.map(function(interVal) {
                     console.log(
-                      "interVal.value[0].client: " + interVal.value[0].client
+                      "interVal.value.client: " + interVal.value.client
                     );
                     return (
-                      <option value={interVal.value[0].locator}>
-                        {interVal.value[0].client} {interVal.value[0].date}
+                      <option value={interVal.value.locator}>
+                        {interVal.value.client} {interVal.value.date}
                       </option>
                     );
                   })}

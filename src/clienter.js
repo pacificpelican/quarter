@@ -203,11 +203,11 @@ export default class Clienter extends Component {
                   <option value={null}>none</option>
                   {this.state.prospectsArray.map(function(interVal) {
                     console.log(
-                      "interVal.value[0].prospect: " + interVal.value[0].prospect
+                      "interVal.value.prospect: " + interVal.value.prospect
                     );
                     return (
-                      <option value={interVal.value[0].locator}>
-                        {interVal.value[0].prospect} {interVal.value[0].date}
+                      <option value={interVal.value.locator}>
+                        {interVal.value.prospect} {interVal.value.date}
                       </option>
                     );
                   })}

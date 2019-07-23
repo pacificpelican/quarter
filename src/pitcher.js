@@ -163,8 +163,8 @@ export default class Pitcher extends Component {
                 <span className="input-span">Prospect:</span>
                   <select value={this.state.prospect} onChange={this.updateNOW}><option value={null}>none</option>
                     {this.state.prospectsArray.map(function (interVal) {
-                      console.log("interVal.value[0].prospect: " + interVal.value[0].prospect);
-                      return <option value={interVal.value[0].locator}>{interVal.value[0].prospect} {interVal.value[0].date}</option>
+                      console.log("interVal.value.prospect: " + interVal.value.prospect);
+                      return <option value={interVal.value.locator}>{interVal.value.prospect} {interVal.value.date}</option>
                     })}
                   </select>
               </section>

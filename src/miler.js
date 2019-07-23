@@ -153,8 +153,8 @@ export default class Miler extends Component {
                 <span className="input-span">Client:</span>
                   <select value={this.state.ar} onChange={this.updateap}><option value={null}>none</option>
                     {this.state.receivablesArray.map(function (interVal) {
-                      console.log("interVal.value[0].client: " + interVal.value[0].client);
-                      return <option value={interVal.value[0].locator}>{interVal.value[0].client} {interVal.value[0].date}</option>
+                      console.log("interVal.value.client: " + interVal.value.client);
+                      return <option value={interVal.value.locator}>{interVal.value.client} {interVal.value.date}</option>
                     })}
                   </select>
                 

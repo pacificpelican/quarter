@@ -126,9 +126,9 @@ export default class Invoicer extends Component {
                 <span className="input-span">A/R:</span>
                   <select value={this.state.arid} onChange={this.updatear}><option value={null}>none</option>
                     {this.state.receivablesArray.map(function (interVal) {
-                      console.log("interVal.value[0].debtor: " + interVal.value[0].debtor);
-                      console.log("interVal.value[0].locator: " + interVal.value[0].locator);
-                      return <option value={interVal.value[0].locator}>{interVal.value[0].debtor} {interVal.value[0].date}</option>
+                      console.log("interVal.value.debtor: " + interVal.value.debtor);
+                      console.log("interVal.value.locator: " + interVal.value.locator);
+                      return <option value={interVal.value.locator}>{interVal.value.debtor} {interVal.value.date}</option>
                     })}
                   </select>
                 
