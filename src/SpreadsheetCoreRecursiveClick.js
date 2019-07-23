@@ -2,7 +2,8 @@
 //  SpreadsheetCoreRecursiveClick.js
 //  mlBench & danmckeown.info
 import React, { Component } from "react";
-import Link from "next/link";
+
+import { Link } from "react-router-dom";
 
 let lastkey = null;
 
@@ -109,11 +110,13 @@ class SpreadsheetCoreRecursiveClick extends Component {
                     >
                       <a>🏤</a>
                     </Link>{" "}
-                    <a
+                    {/* <a
                       href={`/Delete/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}
                     >
                       ❌
-                    </a>
+                    </a> */}
+
+                    <Link to={`/Delete/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}>❌</Link>
                   </span>
                 );
               }
