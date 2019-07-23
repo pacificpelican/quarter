@@ -10,7 +10,7 @@ createWindow = () => {
     mainWindow = new BrowserWindow({
         backgroundColor: '#F7F7F7',
         minWidth: 880,
-        show: false,
+        show: true,
         titleBarStyle: 'hidden',
         webPreferences: {
             nodeIntegration: false,
