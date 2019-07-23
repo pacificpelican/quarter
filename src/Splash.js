@@ -1,16 +1,15 @@
 import React from "react";
 
-import danAndMango from "./Dan-and-Mangoran-July-2019.jpg";
+import logo from "./quarter-logo-mini.png";
 import Tabspage from "./Tabs";
 
 export default function () {
   return (
-    <div id="splash">
-        <a href="/tabs">Quarter</a>
-        {/* <a href="/Objectbrowser">Objectbrowser</a>
-        <a href="/Desk">Desk</a> */}
-      <br />
-        {/* <Tabspage /> */}
+    <React.Fragment>
+      <div id="splash">
+        <p><img src={logo} id="logo1" alt="logo" /></p>
+        <h3><a href="/tabs">Quarter</a></h3>
+      </div>
       <style>{`
         img#dm {
           width: calc(40px + 20vw);
@@ -22,7 +21,14 @@ export default function () {
         aside#grid {
           display: flex;
         }
+        div#splash {
+          display: flex
+        }
+        img#logo1 {
+          width: calc(10px + 3vw);
+        }
       `}</style>
-    </div>
+
+    </React.Fragment>
   )
 }
