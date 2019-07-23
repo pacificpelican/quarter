@@ -20,7 +20,7 @@ export default () => (
         </li>
       </ul>
     </nav>
-    <style jsx>{`
+    <style>{`
       header#topheader {
         font-family: "Inconsolata", "Anonymous Pro", "Hack", Menlo, monospace;
       }

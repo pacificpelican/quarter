@@ -17,17 +17,25 @@ class SpreadsheetCoreRecursiveClick extends Component {
     let theStore = this.props.store;
     let theTable = this.props.table;
 
-    var g;
-    if (this.props.spreadsheetdata[0] !== undefined) {
-      g = [{}, ...this.props.spreadsheetdata];
-    } else {
-      g = [this.props.spreadsheetdata];
+    console.log("this.props.spreadsheetdata");
+    console.log(this.props.spreadsheetdata);
+
+    var g = [{}];
+    if (this.props.spreadsheetdata === null) {
+      //  do nothing
+    }
+    else {
+      if (this.props.spreadsheetdata[0] !== undefined) {
+        g = [{}, ...this.props.spreadsheetdata];
+      } else {
+        g = [this.props.spreadsheetdata];
+      }
     }
 
     return (
       <div id="desk" className="mlBench-content">
         <section className="keylibrary">
-          {g.map(function(interVal) {
+          {g.map(function (interVal) {
             let valArr = Object.keys(interVal);
 
             let retSet = [];
@@ -46,7 +54,7 @@ class SpreadsheetCoreRecursiveClick extends Component {
           })}
         </section>
         <section className="datalibrary">
-          {g.map(function(interVal) {
+          {g.map(function (interVal) {
             let keyArr = Object.keys(interVal);
             let valArr = Object.values(interVal);
 
@@ -66,7 +74,7 @@ class SpreadsheetCoreRecursiveClick extends Component {
                 );
               }
               if (i === keyArr.length - 1) {
-                retSet.push(<div className="endDividerHead" />);
+                retSet.push(<div key={i + keyArr[i] + valArr[i] + `header`} className="endDividerHead" />);
               }
             }
 
@@ -84,20 +92,11 @@ class SpreadsheetCoreRecursiveClick extends Component {
               } else {
                 retSet.push(
                   <span key={valArr[i]} className="valSheetRow">
-                    <Link
-                      href={{
-                        pathname: "/Edit",
-                        query: {
-                          tuple: lastkey,
-                          val: valArr[i],
-                          store: theStore,
-                          table: theTable,
-                          objprop: keyArr[i]
-                        }
-                      }}
+                    <a
+                      href={`/Edit/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}
                     >
-                      <a>{valArr[i] + " "}</a>
-                    </Link>{" "}
+                      {valArr[i] + " "}
+                    </a>{" "}
                     <Link
                       href={{
                         pathname: "/View",
@@ -110,30 +109,23 @@ class SpreadsheetCoreRecursiveClick extends Component {
                     >
                       <a>🏤</a>
                     </Link>{" "}
-                    <Link
-                      href={{
-                        pathname: "/Delete",
-                        query: {
-                          tuple: lastkey,
-                          store: theStore,
-                          table: theTable
-                        }
-                      }}
+                    <a
+                      href={`/Delete/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}
                     >
-                      <a>❌</a>
-                    </Link>
+                      ❌
+                    </a>
                   </span>
                 );
               }
               if (i === keyArr.length - 1) {
-                retSet.push(<div className="endDivider" />);
+                retSet.push(<div key={i + keyArr[i] + valArr[i] + `valz`} className="endDivider" />);
               }
             }
 
             return [...retSet];
           })}
         </section>
-        <style jsx>{`
+        <style>{`
           .spread {
             font-family: "Ubuntu Mono", "Inconsolata", "Hack", "Fira Code",
               Menlo, monospace;

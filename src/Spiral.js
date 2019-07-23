@@ -4,6 +4,7 @@
 import React, { Component } from "react";
 import Headernav from "./Headernav";
 
+import saveObjectToDatabase from "./saveobjecttodatabaseshallow";
 const loki = require("lokijs");
 const locatorScale = 10000000;
 
@@ -19,72 +20,74 @@ export default class Spiral extends Component {
     this.saveNoteToDB(this.state.note);
   }
   saveNoteToDB(note) {
-    let noteObj = Object.assign({}, {note: note, savedAt: Date.now()});
-    this.saveObjectToDatabase(noteObj);
+    let noteObj = Object.assign({}, { note: note, savedAt: Date.now() });
+    saveObjectToDatabase(noteObj);
   }
   saveObjectToDatabase = (
     newdata = "{data: 'none', savedAt: 'null'}",
     objectTo = "notes",
-    db = "spiraldb"
+    db = "accountsdb"
   ) => {
 
     console.log("new data to be written");
     console.log(newdata);
 
+    console.log("to Type:");
+    console.log(objectTo);
+
+    console.log("to DB:");
+    console.log(db);
 
     const AccountsDB = new loki(__dirname + "/db/" + db + ".json", {
       env: 'BROWSER'
     });
+
+    const theParam = objectTo.toString();
+    let newData = newdata;
+
+    AccountsDB.loadDatabase({}, function () {
+      let _collection = AccountsDB.getCollection(theParam);
+
+      if (!_collection) {
+        console.log(
+          "Collection %s does not exist. Creating ... 🎮",
+          theParam
+        );
+        _collection = AccountsDB.addCollection(theParam);
+      } else {
+        console.log("collection exists");
+      }
+
+      console.log("about to add tuple");
+      console.log(newData);
       
-      const theParam = objectTo.toString();
-      let newData = newdata;
-
-      AccountsDB.loadDatabase({}, function() {
-        let _collection = AccountsDB.getCollection(theParam);
-
-        if (!_collection) {
-          console.log(
-            "Collection %s does not exist. Creating ... 🎮",
-            theParam
-          );
-          _collection = AccountsDB.addCollection(theParam);
-        } else {
-          console.log("collection exists");
-        }
-
-        console.log("about to add tuple");
-        console.log(newData);
-        // let serverObject = JSON.parse(newData);
-        // //  serverObject = JSON.parse(serverObject);
-        // console.log(serverObject);
-
-        let dbObject = Object.assign(newData, {
-          locator: Math.floor(Math.random() * locatorScale + 1),
-          created_at_time: Date.now()
-        });
-
-        console.log("tuple to save");
-        console.log(dbObject);
-
-        _collection.insertOne(dbObject);
-
-        console.log("saving to database: " + newData);
-        AccountsDB.saveDatabase();
-
-        let homeLink = "<a href='../../..'>Home</a>";
-        console.log(Object.assign({}, { result: "record created" }));
+      let dbObject = Object.assign(newData, {
+        locator: Math.floor(Math.random() * locatorScale + 1),
+        created_at_time: Date.now()
       });
+
+      console.log("tuple to save");
+      console.log(dbObject);
+
+      _collection.insertOne(dbObject);
+
+      console.log("saving to database: " + newData);
+      AccountsDB.saveDatabase();
+
+      let homeLink = "<a href='../../..'>Home</a>";
+      console.log(Object.assign({}, { result: "record created" }));
+    });
   }
   render() {
-    return(
+    return (
       <React.Fragment>
         <div id="spiralContainer">
 
           <header id="spiral-header">
-              <h1 id="spiral-header--heading">
-                🌀 Notes 
+            <h1 id="spiral-header--heading">
+              🌀 Notes
               </h1>
-            </header>
+          </header>
 
           <main id="spiral-main">
             <textarea id="spiral-main--input" onChange={this.updateNote}>
@@ -93,7 +96,7 @@ export default class Spiral extends Component {
               save note
             </button>
           </main>
-        
+
           <footer id="spiralFooter">
             <br />
             <a href="https://pacificio.com">from pacificIO</a>
@@ -103,8 +106,8 @@ export default class Spiral extends Component {
           <Headernav />
 
         </div>
-       
-        <style jsx>{`
+
+        <style>{`
           header, footer, footer a {
             font-family: "Hack", "Fira Code", "Inconsolata", "Anonymous Pro", Menlo, monospace;
             color: black;

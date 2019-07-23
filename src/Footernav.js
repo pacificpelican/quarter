@@ -4,7 +4,7 @@
 import React from "react";
 export default () => (
   <footer id="deskFooter">
-    powered by{" "}
+    <span id="quarter">🌛</span> powered by{" "}
     <b>
       {" "}
       <a href="http://seis.pacificio.com">SEIS</a>{" via "}

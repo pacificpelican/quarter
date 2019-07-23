@@ -1,14 +1,14 @@
 {
   "name": "quarter",
-  "version": "0.5.0",
-  "description": "electron-builder and create-react-app desktop app scaffold",
-  "private": false,
+  "version": "0.10.0",
+  "description": "accounting app | aka Quarter",
+  "private": true,
   "author": "Dan McKeown <d@sf3am.com",
   "license": "ISC",
   "homepage": "./",
   "main": "public/electron.js",
   "keywords": [
-    "Example",
+    "Business",
     "React",
     "Electron"
   ],
@@ -31,7 +31,13 @@
     "@material-ui/core": "^3.9.2",
     "next": "^8.1.0",
     "lokijs": "^1.5.6",
-    "object-array-converter": "^1.0.1"
+    "object-array-converter": "^1.0.1",
+    "@reach/router": "^1.2.1",
+    "@smooth-ui/core-sc": "^10.1.0",
+    "grommet": "^2.7.4",
+    "react-modal": "^3.9.1",
+    "react-x-editable": "^0.0.10-beta",
+    "styled-components": "4.3.2"
   },
   "devDependencies": {
     "concurrently": "^3.6.0",

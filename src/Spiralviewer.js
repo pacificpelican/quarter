@@ -10,6 +10,6 @@ let dataChunk = `{
 
 export default () => (
   <div>
-    <Desk userObjectAsk='notes' userDBrequest='spiraldb' />
+    <Desk userObjectAsk='notes' userDBrequest='accountsdb' />
   </div>
 )

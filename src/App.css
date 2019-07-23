@@ -3,3 +3,6 @@ div#deskContainer {
   margin-left: calc(1vh + 10px);
 }
 
+h2#snapshot, form#expense {
+  margin-left: calc(2vw + 5pt);
+}

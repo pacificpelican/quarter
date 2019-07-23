@@ -28,7 +28,7 @@ class Errorboundary extends Component {
             ERROR: {this.state.errorMessage}
           </aside>
 
-          <style jsx global>{`
+          <style global>{`
           aside#errorData {
             font-family: Futura, "Ubuntu", "Lucida Grande", "Roboto", Helvetica,
               sans-serif;

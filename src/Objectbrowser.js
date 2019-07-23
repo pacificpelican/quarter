@@ -9,6 +9,8 @@ import Errorboundary from "./Errorboundary";
 
 import reloadOnce from "./reloadOnce";
 
+import saveObjectToDatabase from "./saveobjecttodatabaseshallow";
+
 const loki = require("lokijs");
 const locatorScale = 10000000;
 
@@ -40,7 +42,8 @@ class Objectbrowser extends Component {
 
     filteredObject = this.state.dbdataArr;
     console.log(filteredObject.toString());
-    this.saveObjectToDatabase(filteredObject, this.state.userObjectAsk, this.state.dbName);
+    const fObj = JSON.parse(filteredObject);
+    saveObjectToDatabase(fObj, this.state.userObjectAsk, this.state.dbName);
   };
 
   saveObjectToDatabase = (
@@ -55,45 +58,45 @@ class Objectbrowser extends Component {
     const AccountsDB = new loki(__dirname + "/db/" + db + ".json", {
       env: 'BROWSER'
     });
-      
-      const theParam = objectTo.toString();
-      let newData = newdata;
 
-      AccountsDB.loadDatabase({}, function() {
-        let _collection = AccountsDB.getCollection(theParam);
+    const theParam = objectTo.toString();
+    let newData = newdata;
 
-        if (!_collection) {
-          console.log(
-            "Collection %s does not exist. Creating ... 🎮",
-            theParam
-          );
-          _collection = AccountsDB.addCollection(theParam);
-        } else {
-          console.log("collection exists");
-        }
+    AccountsDB.loadDatabase({}, function () {
+      let _collection = AccountsDB.getCollection(theParam);
 
-        console.log("about to add tuple");
-        console.log(newData);
-        let serverObject = JSON.parse(newData);
-        // //  serverObject = JSON.parse(serverObject);
-        // console.log(serverObject);
+      if (!_collection) {
+        console.log(
+          "Collection %s does not exist. Creating ... 🎮",
+          theParam
+        );
+        _collection = AccountsDB.addCollection(theParam);
+      } else {
+        console.log("collection exists");
+      }
 
-        let dbObject = Object.assign(serverObject, {
-          locator: Math.floor(Math.random() * locatorScale + 1),
-          created_at_time: Date.now()
-        });
+      console.log("about to add tuple");
+      console.log(newData);
+      let serverObject = JSON.parse(newData);
+      // //  serverObject = JSON.parse(serverObject);
+      // console.log(serverObject);
 
-        console.log("tuple to save");
-        console.log(dbObject);
-
-        _collection.insertOne(dbObject);
-
-        console.log("saving to database: " + newData);
-        AccountsDB.saveDatabase();
-
-        let homeLink = "<a href='../../..'>Home</a>";
-        console.log(Object.assign({}, { result: "record created" }));
+      let dbObject = Object.assign(serverObject, {
+        locator: Math.floor(Math.random() * locatorScale + 1),
+        created_at_time: Date.now()
       });
+
+      console.log("tuple to save");
+      console.log(dbObject);
+
+      _collection.insertOne(dbObject);
+
+      console.log("saving to database: " + newData);
+      AccountsDB.saveDatabase();
+
+      let homeLink = "<a href='../../..'>Home</a>";
+      console.log(Object.assign({}, { result: "record created" }));
+    });
   }
 
   handlecValueChange(event) {
@@ -112,7 +115,7 @@ class Objectbrowser extends Component {
   }
 
   pickSeis = () => {
-    this.setState({ userObjectAsk: "seis"});
+    this.setState({ userObjectAsk: "seis" });
   }
 
   handleTABLEValueChange = (event) => {
@@ -198,7 +201,7 @@ class Objectbrowser extends Component {
         <Errorboundary>
           <SpreadsheetObjectbrowser dbdataArr={this.state.dbdataArrState} />
         </Errorboundary>
-        <style jsx global>{`
+        <style global>{`
           h1#desk {
             font-family: Futura, "Ubuntu", "Lucida Grande", "Roboto", Helvetica,
               sans-serif;

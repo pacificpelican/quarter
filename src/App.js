@@ -1,51 +1,33 @@
 import React from 'react';
-import { Tabs, TabList, Tab, TabPanels, TabPanel } from "@reach/tabs";
+import { Router } from "@reach/router";
 
-import "./App.css";
 import Objectbrowser from "./Objectbrowser";
 import Spiral from "./Spiral";
 import Desk from "./Desk";
 import Spiralviewer from "./Spiralviewer";
 
+import AllTabs from "./Tabs";
+import Edit from "./Edit";
+import Delete from "./Delete";
+import Settings from "./Settings";
+
 function App() {
   return (
     <React.Fragment>
-      <br />
-      <Tabs>
-        <TabList id="toplist">
-          <Tab>Objectbrowser</Tab>
-          <Tab>Spiral</Tab>
-          <Tab>Desk</Tab>
-          <Tab>Spiralviewer</Tab>
-        </TabList>
-
-        <TabPanels>
-          <TabPanel>
-            <Objectbrowser />
-          </TabPanel>
-          <TabPanel>
-            <Spiral />
-          </TabPanel>
-          <TabPanel>
-            <Desk />
-          </TabPanel>
-          <TabPanel>
-            <Spiralviewer />
-          </TabPanel>
-        </TabPanels>
-      </Tabs>
-      <style jsx global>{`
-          #toplist button {
-            font-family: Futura, "Ubuntu", "Lucida Grande", "Roboto", Helvetica,
-              sans-serif;
-            background: #ddeaff;
-            width: calc(9vw + 5px);
-            padding-left: calc(3px + 1vw);
-            padding-right: calc(1px + 1vw);
-            padding-top: calc(1px + 0.8vw);
-            padding-bottom: calc(1px + 0.6vw);
-            margin-right: calc(1px + 1vw);
-          }
+      <Router>                         
+        <AllTabs path="/"/>                
+        <Objectbrowser path="Objectbrowser" />
+        <Desk path="Desk" />
+        <Spiral path="Spiral" />
+        <Spiralviewer path="Spiralviewer" />
+        <Edit path="Edit/:tuple/:val/:store/:table/:objprop" />
+        <Edit path="Edit" />
+        <Delete path="Delete" />
+        <Delete path="Delete/:tuple/:val/:store/:table/:objprop" />
+        <Settings path="Settings" />
+      </Router>
+      <style global>{`
+         
         `}</style>
     </React.Fragment>
   );

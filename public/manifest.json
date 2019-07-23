@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Quarter",
+  "name": "Quarter Accounting App",
   "icons": [
     {
       "src": "favicon.ico",
