@@ -25,7 +25,7 @@ export default function () {
           width: calc(100px + 25vw);
         }
         div#ABOUT {
-          margin-inline-start: calc(1vw + 5px);
+          margin-left: calc(1vw + 5px);
         }
       `}</style>
     </div>

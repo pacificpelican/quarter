@@ -27,3 +27,5 @@ yarn-error.log*
 /dist
 db/spiraldb.json
 db/seisdb.json
+
+*.tgz

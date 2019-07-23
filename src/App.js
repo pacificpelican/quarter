@@ -1,5 +1,10 @@
 import React from 'react';
 import { Router } from "@reach/router";
+import {
+  createMemorySource,
+  createHistory,
+  LocationProvider
+} from "@reach/router"
 
 import Objectbrowser from "./Objectbrowser";
 import Spiral from "./Spiral";
@@ -11,11 +16,16 @@ import Edit from "./Edit";
 import Delete from "./Delete";
 import Settings from "./Settings";
 
+let source = createMemorySource("/starting/url");
+let history = createHistory(source);
+
 function App() {
   return (
-    <React.Fragment>
-      <Router>                         
-        <AllTabs path="/"/>                
+    <LocationProvider history={history}>
+      <Router>
+        <AllTabs default />
+        <AllTabs path="/" />
+        <AllTabs path="/tabs" />
         <Objectbrowser path="Objectbrowser" />
         <Desk path="Desk" />
         <Spiral path="Spiral" />
@@ -26,11 +36,8 @@ function App() {
         <Delete path="Delete/:tuple/:val/:store/:table/:objprop" />
         <Settings path="Settings" />
       </Router>
-      <style global>{`
-         
-        `}</style>
-    </React.Fragment>
-  );
+    </LocationProvider>
+  )
 }
 
 export default App;
