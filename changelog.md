@@ -1,0 +1,29 @@
+# Changelog for [Quarter App](https://quarter.pacificio.com)
+
+- **v0.10.9**: update delete functionality to not repeat as many tuples, add first version of prop-based Edit2 UI, add changelog
+
+- **v0.10.8**: These are the changes that had been implemented by the tagging of this version:
+
+Tasks for kiwi-knife/Quarter (7/19/2019): 
+
+- √ drop-down forms for picking foreign key links to other objects: 
+	- Prospects in Clientform
+	- Prospects in Pitchesform
+	- Clients in Interactionsform
+	- Clients in Timeform
+	- Clients in Carform
+	- Clients in Accountsrecievableform
+	- A/P in Taxform
+	- A/R in Invoiceform
+- √ Timeform includes a checkbox with an option to create a new A/R, this needs to be re-implemented
+- √Invoice Printout needs to get data using the new API + needs a fix for its buggy (show 1st always) behavior
+
+- √ update front page so tabs just link to apple-picker features and browse/edit features get routes
+	- streamline apple-picker (kiwi-knife) UI (header: links at top &c.)
+	- use reach-router (or next-router) to make Objectbrowser and similar Seis components available at URLs, link from front page;
+	- or:
+	- enable the Edit component from Seis but with props instead of params and front-end db instead of server API to back-end db
+- √fix the non-unique key issues (as already fixed in Seis) in components that display objects
+
+- √re-implement the Settings feature in apple-picker: nominally, set org name there, get org name in form components
+

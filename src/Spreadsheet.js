@@ -3,22 +3,10 @@
 //  via mlBench & danmckeown.info
 import React, { Component } from "react";
 
-import SpreadsheetCoreRecursiveClick from "./SpreadsheetCoreRecursiveEmbed";
+import SpreadsheetCoreRecursiveClick from "./SpreadsheetCoreRecursiveEmbedClick";
 
-function noTrueArraysMan(objArr) {
-  let returnArr = [];
-  for (let i = 0; i < objArr.length; i++) {
-    returnArr.push(objArr[i]);
-  }
-  return returnArr;
-}
-
-function eqSet(as, bs) {
-  //  via https://stackoverflow.com/questions/31128855/comparing-ecma6-sets-for-equality
-  if (as.size !== bs.size) return false;
-  for (var a of as) if (!bs.has(a)) return false;
-  return true;
-}
+import eqSet from "./eqset";
+import noTrueArraysMan from "./notruearraysman";
 
 class Spreadsheet extends Component {
   keyLibrary = new Set();

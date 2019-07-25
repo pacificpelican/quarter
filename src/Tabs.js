@@ -33,6 +33,8 @@ import Desk from "./Desk";
 import Edit from "./Edit";
 import Delete from "./Delete";
 import Settings from "./Settings";
+import DeskDelete from "./DeskDelete";
+import DeskEdit from "./DeskEdit";
 
 function Tabspage() {
   return (
@@ -66,9 +68,9 @@ function Tabspage() {
           <Tab>Invoices 📊</Tab>
           <Tab>Objectbrowser</Tab>
           <Tab>Desk</Tab>
-          <Tab>Spiral</Tab>
           <Tab>Edit</Tab>
           <Tab>Delete</Tab>
+          <Tab>Spiral</Tab>
           <Tab>Settings</Tab>
         </TabList>
 
@@ -152,13 +154,13 @@ function Tabspage() {
             <Desk />
           </TabPanel>
           <TabPanel>
+            <DeskEdit />
+          </TabPanel>
+          <TabPanel>
+            <DeskDelete />
+          </TabPanel>
+          <TabPanel>
             <Spiral />
-          </TabPanel>
-          <TabPanel>
-            <Edit />
-          </TabPanel>
-          <TabPanel>
-            <Delete />
           </TabPanel>
           <TabPanel>
             <Settings />

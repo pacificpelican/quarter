@@ -107,7 +107,7 @@ class Delete extends Component {
           </section>
         </Card>
 
-        <Footernav />
+        {/* <Footernav /> */}
         
         <style jsx global>{`
           h1#desk, aside {

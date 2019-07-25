@@ -67,6 +67,8 @@ class SpreadsheetCoreRecursiveClick extends Component {
 
             let retSet = [];
 
+            let prevKey = '';
+
             for (let i = 0; i < keyArr.length; i++) {
               if (keyArr[i] === "locator") {
                 lastkey = valArr[i];
@@ -85,6 +87,8 @@ class SpreadsheetCoreRecursiveClick extends Component {
               }
             }
 
+
+
             for (let i = 0; i < valArr.length; i++) {
               if (typeof valArr[i] === "object") {
                 retSet.push(
@@ -97,35 +101,39 @@ class SpreadsheetCoreRecursiveClick extends Component {
                   </span>
                 );
               } else {
-                retSet.push(
-                  <span key={valArr[i]} className="valSheetRow">
-                    <a
-                      href={`/Edit/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}
-                    >
-                      {valArr[i] + " "}
-                    </a>{" "}
-                    {/* <Link
-                      href={{
-                        pathname: "/View",
-                        query: {
-                          tuple: lastkey,
-                          store: theStore,
-                          table: theTable
-                        }
-                      }}
-                    >
-                      <a>🏤</a>
-                    </Link>{" "} */}
-                    {/* <a
-                      href={`/Delete/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}
-                    >
-                      ❌
-                    </a> */}
-                    {/* <span href="#" onClick={this.delete}></span> */}
-                    {/* <Link to={`/Delete/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}>❌</Link> */}
-                    <Delete tuple={lastkey} table={theTable} store={theStore} />
-                  </span>
-                );
+                if ((lastkey !== prevKey) && (lastkey !== '') && (lastkey !== null)) {
+                  retSet.push(
+                    <span key={valArr[i]} className="valSheetRow">
+                      <a
+                        href={`/Edit/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}
+                      >
+                        {valArr[i] + " "}
+                      </a>{" "}
+                      {/* <Link
+                        href={{
+                          pathname: "/View",
+                          query: {
+                            tuple: lastkey,
+                            store: theStore,
+                            table: theTable
+                          }
+                        }}
+                      >
+                        <a>🏤</a>
+                      </Link>{" "} */}
+                      {/* <a
+                        href={`/Delete/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}
+                      >
+                        ❌
+                      </a> */}
+                      {/* <span href="#" onClick={this.delete}></span> */}
+                      {/* <Link to={`/Delete/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}>❌</Link> */}
+                      
+                      <Delete tuple={lastkey} table={theTable} store={theStore} />
+                    </span>
+                  );
+                }
+                prevKey = lastkey;
               }
               if (i === keyArr.length - 1) {
                 retSet.push(<div key={i + keyArr[i] + valArr[i] + `valz`} className="endDivider" />);
