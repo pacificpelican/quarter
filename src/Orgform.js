@@ -48,7 +48,7 @@ class Orgform extends Component {
       <div id="basicComponentDiv">
         <div className="apple-picker-header">apple-picker _ Org Name Update</div>
         <Orger />
-        <style jsx global>
+        <style>
           {`
             div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;

@@ -60,7 +60,7 @@ export default class Revenuechart extends Component {
           })}
         </div>
 
-        <style global>{`
+        <style>{`
           :root {
             --fonts-default: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto",
               sans-serif;

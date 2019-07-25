@@ -10,7 +10,7 @@ export default class Prospectsform extends Component {
     return (
       <div id="basicComponentDiv">
         <Prospector />
-        <style global>
+        <style>
           {`
             div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;

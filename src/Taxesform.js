@@ -10,7 +10,7 @@ export default class Expenseform extends Component {
     return (
       <div id="basicComponentDiv">
         <Taxer />
-        <style global>
+        <style>
           {`
             div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;

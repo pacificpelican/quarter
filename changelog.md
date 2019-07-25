@@ -1,5 +1,7 @@
 # Changelog for [Quarter App](https://quarter.pacificio.com)
 
+- **v0.10.10**: update button styling, update layout of Desk (renamed Viewdesk in tabs menu) and related components: use apple-picker derived header, remove old links menu; update layout CSS to include edge case elements (inputs with specific class name &c) in some form components, remove global attribute from the CSS style tags in some components
+
 - **v0.10.9**: update delete functionality to not repeat as many tuples, add first version of prop-based Edit2 UI, add changelog
 
 - **v0.10.8**: These are the changes that had been implemented by the tagging of this version:

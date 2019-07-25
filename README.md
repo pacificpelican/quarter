@@ -31,7 +31,7 @@
 
 ----
 
-You can view the [changelog.md](changelog) for an idea of how the app has changed
+You can view the [changelog.md](changelog.md) for an idea of how the app has changed
 ----
 
 <aside id="quarter-app-logo-concept">

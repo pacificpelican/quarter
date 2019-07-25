@@ -91,9 +91,9 @@ class Delete extends Component {
         </h1> */}
         
         <section id="user-input">
-          <Button size="lg" onClick={this.handlesubmit} variant="danger" fontFamily="monospace" id="lookupDB">
+          <button className="qw" onClick={this.handlesubmit} id="lookupDB">
             delete from DB
-          </Button>
+          </button>
         </section>
         <Card>
           <section id="propsInfo">
@@ -107,9 +107,11 @@ class Delete extends Component {
           </section>
         </Card>
 
+        <hr className="deleteDivider" />
+
         {/* <Footernav /> */}
         
-        <style jsx global>{`
+        <style>{`
           h1#desk, aside {
             font-family: Futura, "Ubuntu", "Lucida Grande", "Roboto", Helvetica,
               sans-serif;

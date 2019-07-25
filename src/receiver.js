@@ -60,19 +60,8 @@ export default class Receiver extends Component {
       " notes: " +
       this.state.notes
     );
-    //  http://localhost:3005/api/1/addexpense/amount/8/date/djm/payee/danco/description/0009/notes/9023j/org/283
-    event.preventDefault();
 
-    // _collection.insertOne({
-    //   amount: ctx.params.total,
-    //   date: ctx.params.paydate,
-    //   debtor: ctx.params.payee,
-    //   description: ctx.params.desc,
-    //   notes: ctx.params.notes,
-    //   org: ctx.params.org,
-    //   clientID: ctx.params.clientID,
-    //   locator: Math.floor(Math.random() * locatorScale + 1)
-    // });
+    event.preventDefault();
 
     let dataObj = Object.assign({}, {
       amount: this.state.amount,
@@ -135,27 +124,6 @@ export default class Receiver extends Component {
 
   componentDidMount() {
     this.doLookup();
-    // let that = this;
-    // let dest = "api/1/getclients/org/lovebirdsconsulting/limit/1000";
-    // fetch(dest, {})
-    //   .then(function (response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       console.log(response.json);
-    //       for (var e in response.json) {
-    //         console.log(e.toString());
-    //       }
-    //       console.log(response.text);
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function (myReturn) {
-    //     console.log(myReturn);
-    //     that.setState({ prospectsArray: myReturn });
-    //     that.setState({ org: getDOMtext() });
-    //   });
   }
 
   render() {

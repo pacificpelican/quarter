@@ -10,7 +10,7 @@ export default class Revenueform extends Component {
     return (
       <div className="basicComponentDivClass">
         <Revenuer />
-        <style global>
+        <style>
           {`
             div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;

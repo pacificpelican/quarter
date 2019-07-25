@@ -20,6 +20,8 @@ import runDBlookup from "./rundblookup";
 
 import noTrueArraysman from "./notruearraysman";
 
+import Textframe from "./textframe";
+
 const loki = require("lokijs");
 const convertObj = require("object-array-converter");
 
@@ -146,50 +148,51 @@ class Desk extends Component {
     console.log("keyLibrary: " + this.keyLibrary);
 
     return (
-      <div id="deskContainer" className="mlBench-content-wrappers">
-        <button id="backButton" href="#" onClick={this.goBack}>
-          ⬅️ back
+      <React.Fragment>
+        <Textframe />
+
+        <div id="deskContainer" className="mlBench-content-wrappers">
+          <button id="backButton" href="#" onClick={this.goBack}>
+            ⬅️ back
         </button>
 
-        <Headernav />
-
-        <h1 id="desk">
-          apple-picker Яecursive Object Desk Delete Tool<span id="rollLink">
-            {" "}
-            <a href="#" onClick={reloadOnce}>
-              reload()
+          <h1 id="desk">
+            apple-picker Яecursive Object Desk Delete Tool<span id="rollLink">
+              {" "}
+              <a href="#" onClick={reloadOnce}>
+                reload()
             </a>
-          </span>
-        </h1>
+            </span>
+          </h1>
 
-        <section id="dbInput">
-          <section id="user-db-input">
-            <span id="db-label">database: </span><Input id="user-db-name-input" onChange={this.handleDBvalChange} value={this.state.userDBrequest} />
+          <section id="dbInput">
+            <section id="user-db-input">
+              <span id="db-label">database: </span><Input id="user-db-name-input" onChange={this.handleDBvalChange} value={this.state.userDBrequest} />
+            </section>
           </section>
-        </section>
 
-        <aside>
-          app database table: [<span id="clickSeis" onClick={this.pickSeis}>seis</span>]
+          <aside>
+            app database table: [<span id="clickSeis" onClick={this.pickSeis}>seis</span>]
           <br />
-          <br />
-        </aside>
-        <section id="user-input">
-          <Input
-            id="crypto_output"
-            onChange={this.handlecValueChange}
-            value={this.state.userObjectAsk}
-          />
-          <Button variant="contained" color="primary" onClick={this.handleLookupButton} id="lookupDB">
-            lookup in DB
-          </Button>
-        </section>
-        <Card id="results">
-          <Spreadsheet dbdataArr={this.state.dbdataArr} table={this.state.userObjectAsk} store={this.state.userDBrequest} />
-        </Card>
+            <br />
+          </aside>
+          <section id="user-input">
+            <Input
+              id="crypto_output"
+              onChange={this.handlecValueChange}
+              value={this.state.userObjectAsk}
+            />
+            <button className="qw" onClick={this.handleLookupButton} id="lookupDB">
+              lookup in DB
+          </button>
+          </section>
+          <Card id="results">
+            <Spreadsheet dbdataArr={this.state.dbdataArr} table={this.state.userObjectAsk} store={this.state.userDBrequest} />
+          </Card>
 
-        <Footernav />
+          <Footernav />
 
-        <style global>{`
+          <style global>{`
           h1#desk, aside {
             font-family: Futura, "Ubuntu", "Lucida Grande", "Roboto", Helvetica,
               sans-serif;
@@ -239,7 +242,8 @@ class Desk extends Component {
             padding-bottom: calc(16px + 0.6vw);
           }
         `}</style>
-      </div>
+        </div>
+      </React.Fragment>
     );
   }
 }

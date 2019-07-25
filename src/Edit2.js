@@ -147,7 +147,7 @@ class Edit extends Component {
 
         <hr id="editDivider" />
 
-        <style global>{`
+        <style>{`
           h1#desk,
           aside {
             font-family: Futura, "Ubuntu", "Lucida Grande", "Roboto", Helvetica,

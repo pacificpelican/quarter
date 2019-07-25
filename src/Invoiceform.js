@@ -18,7 +18,7 @@ export default class Invoiceformform extends Component {
     return (
       <div id="basicComponentDiv">
         <Invoicer />
-        <style global>
+        <style>
           {`
             div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;

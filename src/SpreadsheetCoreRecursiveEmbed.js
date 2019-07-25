@@ -87,8 +87,6 @@ class SpreadsheetCoreRecursiveClick extends Component {
               }
             }
 
-
-
             for (let i = 0; i < valArr.length; i++) {
               if (typeof valArr[i] === "object") {
                 retSet.push(
@@ -101,6 +99,8 @@ class SpreadsheetCoreRecursiveClick extends Component {
                   </span>
                 );
               } else {
+                console.log('last key: ' + lastkey);
+                console.log('prevKey: ' + prevKey);
                 if ((lastkey !== prevKey) && (lastkey !== '') && (lastkey !== null)) {
                   retSet.push(
                     <span key={valArr[i]} className="valSheetRow">

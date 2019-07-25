@@ -265,7 +265,7 @@ export default class Timer extends Component {
                 />
               </section>
               <section>
-                <span>Create A/R?</span>
+                <span className="input-span">Create A/R?</span>
                 <input
                   name="isGoing"
                   type="checkbox"
@@ -306,7 +306,7 @@ export default class Timer extends Component {
           span#seconds-timer-view {
             margin-right: 4vw;
           }
-          section.milage-form span.input-span {
+          span.input-span{
             background-color: #eff4fc;
             display: inline-block;
             width: 135px;

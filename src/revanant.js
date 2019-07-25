@@ -271,7 +271,7 @@ export default class Revenant extends Component {
             section#org {
               visibility: hidden;
             }
-            section.revenue-form span.input-span {
+            section.revenue-form span.input-span, span.input-span-date {
               background-color: #eff4fc;
               display: inline-block;
               width: 135px;

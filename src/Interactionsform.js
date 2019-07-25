@@ -10,7 +10,7 @@ export default class Interactionsform extends Component {
     return (
       <div id="basicComponentDiv">
         <Interacter />
-        <style global>
+        <style>
           {`
             div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;

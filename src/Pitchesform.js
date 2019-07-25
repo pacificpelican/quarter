@@ -12,7 +12,7 @@ export default class Pitchesform extends Component {
     return (
       <div id="basicComponentDiv">
         <Pitcher />
-        <style global>
+        <style>
           {`
             div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;

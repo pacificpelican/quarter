@@ -141,7 +141,7 @@ class Edit extends Component {
 
         <Footernav />
 
-        <style global>{`
+        <style>{`
           h1#desk,
           aside {
             font-family: Futura, "Ubuntu", "Lucida Grande", "Roboto", Helvetica,

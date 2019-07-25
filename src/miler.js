@@ -19,7 +19,6 @@ const locatorScale = 10000000;
 const getDOMtext = function (inpSel = "span#orgName") {
   let elem = document.querySelector(inpSel);
   let dataset = elem.textContent;
-  // alert(dataset);
   return dataset;
 }
 
@@ -44,19 +43,6 @@ export default class Miler extends Component {
 
     event.preventDefault();
 
-    // _collection.insertOne({
-    //   miles: ctx.params.total,
-    //   date: ctx.params.paydate,
-    //   destination: ctx.params.dest,
-    //   embarkment: ctx.params.emb,
-    //   roundtrip: ctx.params.round,
-    //   description: ctx.params.desc,
-    //   notes: ctx.params.notes,
-    //   org: ctx.params.org,
-    //   clientID: ctx.params.cid,
-    //   locator: Math.floor(Math.random() * locatorScale + 1)
-    // });
-
     let dataObj = Object.assign({}, {
       date: this.state.amountdate,
       destination: this.state.dest,
@@ -71,22 +57,6 @@ export default class Miler extends Component {
     }); //  0 value
 
     saveobjecttodatabaseshallow([{...dataObj}], 'miles', 'seisdb');
-
-    // let dest = "/api/1/addmiles/amount/" + this.state.amount + "/date/" + this.state.amountdate + "/destination/" + this.state.dest + "/embarkment/" + this.state.emb + "/description/" + this.state.desc + "/roundtrip/" + this.state.round + "/notes/" + this.state.notes + "/org/" + this.state.org + "/clientid/" + this.state.ar;
-    // let that = this;
-
-    // fetch(dest, { method: 'post' })
-    //   .then(function (response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function (myReturn) {
-    //     console.log(myReturn);
-    //   });
   }
   updateAmount(event) {
     console.log("updated amount value: " + event.target.value)
