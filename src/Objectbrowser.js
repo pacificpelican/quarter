@@ -10,6 +10,8 @@ import Errorboundary from "./Errorboundary";
 import reloadOnce from "./reloadOnce";
 
 import saveObjectToDatabase from "./saveobjecttodatabaseshallow";
+import Footernav from "./Footernav";
+import Textframe from "./textframe";
 
 const loki = require("lokijs");
 const locatorScale = 10000000;
@@ -145,10 +147,11 @@ class Objectbrowser extends Component {
 
     return (
       <div id="deskContainer" className="mlBench-content-wrappers">
+        <Textframe />
         <button id="backButton" href="#" onClick={this.goBack}>
           ⬅️ back
         </button>
-        <Headernav />
+        {/* <Headernav /> */}
         <h1 id="desk">
           mlBench Objectbrowser
           <span id="rollLink">
@@ -174,21 +177,21 @@ class Objectbrowser extends Component {
             value={this.state.userObjectAsk}
           />
           <br />
-          <TextInput
+          <input
             type="object"
             id="obj_input"
             onChange={this.handlecValueChange}
             value={this.state.dbdataArr}
           />
           <br />
-          <Button onClick={this.handleLookupButton} id="lookupDB">
+          <button onClick={this.handleLookupButton} id="lookupDB2" className="qw">
             enter your JSON
-          </Button>
+          </button>
         </section>
         <aside id="dbRequest">
-          <Button id="btn-save" onClick={this.requestSaveToDatabase}>
+          <button id="btn-save" onClick={this.requestSaveToDatabase} className="qw">
             Save to DB
-          </Button>
+          </button>
         </aside>
         <div id="objectCopy" className="dataReadout">
           <Pane>
@@ -201,7 +204,8 @@ class Objectbrowser extends Component {
         <Errorboundary>
           <SpreadsheetObjectbrowser dbdataArr={this.state.dbdataArrState} />
         </Errorboundary>
-        <style global>{`
+        <Footernav />
+        <style>{`
           h1#desk {
             font-family: Futura, "Ubuntu", "Lucida Grande", "Roboto", Helvetica,
               sans-serif;
@@ -231,6 +235,9 @@ class Objectbrowser extends Component {
           }
           input#obj_input_db, input#db_table {
             height: calc(1rem + 10px);
+          }
+          section#user-input {
+            color: black !important;
           }
         `}</style>
       </div>

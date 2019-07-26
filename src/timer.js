@@ -199,10 +199,10 @@ export default class Timer extends Component {
                 <span id="seconds-timer-view">{this.state.seconds}</span>
               </section>
               <section id="timer-buttons">
-                <button id="timerOn" onClick={this.startTimerCount}>
+                <button className="qw" id="timerOn" onClick={this.startTimerCount}>
                   Timer On
-                </button>
-                <button id="timerOff" onClick={this.stopTimerCount}>
+                </button>{" "}
+                <button className="qw" id="timerOff" onClick={this.stopTimerCount}>
                   Timer Off
                 </button>
               </section>
@@ -300,25 +300,17 @@ export default class Timer extends Component {
           </section>
         </div>
         <style>{`
-          div.pear-content {
-            font-family: "Hack", "Fira Code", "Menlo", monospace;
-          }
-          span#seconds-timer-view {
+          div.pear-content span#seconds-timer-view {
             margin-right: 4vw;
           }
-          span.input-span{
-            background-color: #eff4fc;
-            display: inline-block;
-            width: 135px;
-          }
-          section.milage-form input,
-          section.milage-form select {
+          div.pear-content section.milage-form input,
+          div.pear-content section.milage-form select {
             margin-left: 12px;
           }
-          header#timer-section {
+          div.pear-content header#timer-section {
             margin-left: 100px;
           }
-          section#timer-readout {
+          div.pear-content section#timer-readout {
             font-size: 36px;
           }
         `}</style>

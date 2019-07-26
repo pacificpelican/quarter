@@ -26,18 +26,18 @@ export default class Settings extends Component {
     return (
       <div id="basicComponentDiv">
         <Textframe />
+        <section>
+          <Orgform />
+        </section>
         <article id="no-settings-message">
           <span id="the-date" />
         </article>
-        <Support />
         <p>
           <img src={quarterLogo} id="qLogo" alt="Quarter Logo" />
         </p>
         <About />
-        <section>
-          <Orgform />
-        </section>
-        <br />
+        <Support />
+
         <br />
         <Dan />
         <style jsx global>{`

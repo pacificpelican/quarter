@@ -122,27 +122,27 @@ export default class Pitcher extends Component {
 
     this.doLookup();
 
-    let that = this;
-    let dest = "api/1/getprospects/org/lovebirdsconsulting/limit/1000";
-    fetch(dest, {})
-      .then(function (response) {
-        if (response.ok) {
-          console.log("response ok");
-          console.log(response.json);
-          for (var e in response.json) {
-            console.log(e.toString());
-          }
-          console.log(response.text);
-          return response.json();
-        }
-        throw new Error("Network did not respond.");
-        return response.blob();
-      })
-      .then(function (myReturn) {
-        console.log(myReturn);
-        that.setState({ prospectsArray: myReturn });
-        that.setState({ org: getDOMtext() });
-      });
+    // let that = this;
+    // let dest = "api/1/getprospects/org/lovebirdsconsulting/limit/1000";
+    // fetch(dest, {})
+    //   .then(function (response) {
+    //     if (response.ok) {
+    //       console.log("response ok");
+    //       console.log(response.json);
+    //       for (var e in response.json) {
+    //         console.log(e.toString());
+    //       }
+    //       console.log(response.text);
+    //       return response.json();
+    //     }
+    //     throw new Error("Network did not respond.");
+    //     return response.blob();
+    //   })
+    //   .then(function (myReturn) {
+    //     console.log(myReturn);
+    //     that.setState({ prospectsArray: myReturn });
+    //     that.setState({ org: getDOMtext() });
+    //   });
   }
 
   render() {
@@ -177,20 +177,11 @@ export default class Pitcher extends Component {
             div.pear-content {
                 font-family: "Hack", "Fira Code", "Menlo", monospace;
             }
-            span {
+            div.pear-content span {
               line-height: 1.5;
             }
-            section#org {
+            div.pear-content section#org {
               visibility: hidden;
-            }
-            section.expense-form span.input-span {
-              background-color: #eff4fc;
-              display: inline-block;
-              width: 135px;
-            }
-            section.expense-form input,
-            section.expense-form select {
-              margin-left: 12px;
             }
             `}</style>
       </div>

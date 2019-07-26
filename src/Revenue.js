@@ -66,6 +66,7 @@ export default class Revenue extends Component {
   }
 
   componentDidMount() {
+    window.alert("Revenue.js running");
     this.doLookupRevenues();
   }
 

@@ -20,12 +20,6 @@ export default class Invoiceformform extends Component {
         <Invoicer />
         <style>
           {`
-            div.apple-picker-header {
-              font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;
-            }
-            div.apple-picker-content {
-                font-family: "Hack", "Fira Code", "Menlo", monospace;
-            }
             input {
               border: 1px solid #ccc;
               box-shadow: inset 0 1px 3px #ddd;

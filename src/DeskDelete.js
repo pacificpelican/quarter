@@ -21,6 +21,7 @@ import runDBlookup from "./rundblookup";
 import noTrueArraysman from "./notruearraysman";
 
 import Textframe from "./textframe";
+import Errorboundary from "./Errorboundary";
 
 const loki = require("lokijs");
 const convertObj = require("object-array-converter");
@@ -187,7 +188,9 @@ class Desk extends Component {
           </button>
           </section>
           <Card id="results">
-            <Spreadsheet dbdataArr={this.state.dbdataArr} table={this.state.userObjectAsk} store={this.state.userDBrequest} />
+            <Errorboundary>
+              <Spreadsheet dbdataArr={this.state.dbdataArr} table={this.state.userObjectAsk} store={this.state.userDBrequest} />
+            </Errorboundary>
           </Card>
 
           <Footernav />

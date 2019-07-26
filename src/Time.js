@@ -64,6 +64,7 @@ export default class Time extends Component {
   }
 
   componentDidMount() {
+    window.alert("Time.js running");
     this.doLookupRevenues();
   }
 

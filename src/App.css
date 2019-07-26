@@ -1,8 +1,51 @@
-div#deskContainer {
+div#deskContainer, p img#qLogo {
   margin-top: calc(1vw + 10px);
   margin-left: calc(1vh + 10px);
 }
 
 h2#snapshot, form#expense {
   margin-left: calc(2vw + 5pt);
+}
+
+
+div.pear-content {
+  font-family: "Hack", "Fira Code", "Menlo", monospace;
+}
+
+span.input-span {
+  background-color: #eff4fc;
+  display: inline-block;
+  width: 135px;
+}
+
+section.expense-form input,
+section.expense-form select {
+  margin-left: 12px;
+}
+
+
+div.apple-picker-header {
+  font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;
+}
+div.apple-picker-content {
+    font-family: "Hack", "Fira Code", "Menlo", monospace;
+}
+
+div.apple-picker-header {
+  background: #f2dfd7;
+  height: calc(3vh + 10px);
+  padding-top: calc(0.6vh + 1px);
+  padding-left: calc(3.6vh + 1px);
+  font-size: 0.8em;
+  font-family: "Hack", "Fira Code", "Menlo", monospace;
+}
+
+aside#orgInfo {
+  margin-left: calc(1vh + 10px);
+}
+
+button.qw {
+  width: calc(9.2vw + 17px);
+  height: calc(3.15vh + 14px);
+  background-color: #fffbf9;
 }

@@ -265,18 +265,18 @@ export default class Revenant extends Component {
             div.pear-content {
                 font-family: "Hack", "Fira Code", "Menlo", monospace;
             }
-            span {
+            div.pear-content span {
               line-height: 1.5;
             }
-            section#org {
+            div.pear-content section#org {
               visibility: hidden;
             }
-            section.revenue-form span.input-span, span.input-span-date {
+            div.pear-content section.revenue-form span.input-span, div.pear-content span.input-span-date {
               background-color: #eff4fc;
               display: inline-block;
               width: 135px;
             }
-            section.revenue-form input, section.revenue-form select {
+            div.pear-content section.revenue-form input, div.pear-content section.revenue-form select {
               margin-left: 12px;
             }
             `}</style>

@@ -1,12 +1,13 @@
 # Changelog for [Quarter App](https://quarter.pacificio.com)
+# See also the [readme](README.md)
+
+- **v0.10.11**: move shared CSS from form child components into App.css, add cascade property to component CSS for form child components, add color background to below-menu-bar, update layout of Objectbrowser (default styled buttons, no unneeded margin before button, &c.)
 
 - **v0.10.10**: update button styling, update layout of Desk (renamed Viewdesk in tabs menu) and related components: use apple-picker derived header, remove old links menu; update layout CSS to include edge case elements (inputs with specific class name &c) in some form components, remove global attribute from the CSS style tags in some components
 
 - **v0.10.9**: update delete functionality to not repeat as many tuples, add first version of prop-based Edit2 UI, add changelog
 
-- **v0.10.8**: These are the changes that had been implemented by the tagging of this version:
-
-Tasks for kiwi-knife/Quarter (7/19/2019): 
+- **v0.10.8**: These are the changes that had been implemented by the tagging of this version (7/19/2019): 
 
 - √ drop-down forms for picking foreign key links to other objects: 
 	- Prospects in Clientform
@@ -28,4 +29,3 @@ Tasks for kiwi-knife/Quarter (7/19/2019):
 - √fix the non-unique key issues (as already fixed in Seis) in components that display objects
 
 - √re-implement the Settings feature in apple-picker: nominally, set org name there, get org name in form components
-

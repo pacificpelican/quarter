@@ -182,11 +182,6 @@ function Tabspage() {
           
             margin-bottom: calc(1px + 1vw);
           }
-          button.qw {
-            width: calc(8vw + 7px);
-            height: calc(2.5vh);
-            background-color: lightblue;
-          }
         `}</style>
     </React.Fragment>
   );
