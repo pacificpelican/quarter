@@ -34,7 +34,7 @@ export default class Prospector extends Component {
 
   handleSubmitExpense(event) {
     console.log('Receivable data: ' + this.state.amount + " date: " + this.state.amountdate + " description: " + this.state.desc + " payee: " + this.state.payee + " notes: " + this.state.notes);
-    
+
     event.preventDefault();
 
     let dataObj = Object.assign({}, {

@@ -23,52 +23,52 @@ function Splash() {
             <img src={quarterLogo} id="qLogoImgSplash" alt="Quarter logo" />
           </p>
           <p id="quarterInfo">
-            You can record 12 different types of data:
+            You can record 12 different types of data (name: type):
           </p>
           <ul>
 
-            <li>Expenses</li>
+            <li>Expenses: expenses</li>
 
-            <li>Revenues</li>
+            <li>Revenues: revenues</li>
 
-            <li>Clients</li>
+            <li>Clients: clients</li>
 
-            <li>Prospects</li>
+            <li>Prospects: prospects</li>
 
-            <li>Pitches</li>
+            <li>Pitches: pitches</li>
 
-            <li>Interactions</li>
+            <li>Interactions: interactions</li>
 
-            <li>Timesheet</li>
+            <li>Hours: timesheet</li>
 
-            <li>Tax</li>
+            <li>Tax: tax</li>
 
-            <li>A/P</li>
+            <li>A/P: payables</li>
 
-            <li>Miles</li>
+            <li>Miles: miles</li>
 
-            <li>A/R</li>
+            <li>A/R: receivables</li>
 
-            <li>Invoices</li>
+            <li>Invoices: invoices</li>
 
           </ul>
 
         </aside>
         <aside id="scoreboard__sidebar">
-          <p>These types of data are related to each other in some ways--for example, you may want to know what client you are logging that time for--so the forms for creating them have some drop-downs to keep track of that kind of thing.</p>
+          <p>The 12 data types each have their own form page (🖊️).  The types are related to each other in some ways--for example, you may want to know what client you are logging that time for--so the forms for creating them have some drop-downs to keep track of that kind of thing.</p>
           <p>And you can set your organization name on the Settings page: the org name is a global setting in the app.</p>
-          <p>Each data type also has its own component for viewing the data.</p>
+          <p>Each data type also has its own component for viewing the data (📊).</p>
           <p>The app also has some tools for managing the data outside of the type-specific forms and viewing components.</p>
-          <p>Objectbrowser is for viewing and saving data in JSON format.  The data is saved in a front-end databased in a series of collections based on each data type (for example expenses are stored in the `expenses` collection and A/R is stored in the `receivables` collection).  Since Objectbrowser saves to the same database as the form components, a properly formatted object saved there could become data in one of the display components.</p>
-          <p>Viewdesk is a tool for looking at existing data, based on searching by database and collection name.  So this tool can be used to browse the data crated by the forms or other data crated by Objectbrowser.</p>
-          <p>Edit is Viewdesk with an editing plugin included.  It allows specific values in the databsase to be edited based on tuple 'locator' and object data.</p>
-          <p>Delete is Viewdesk with a deletion plugin included.  It allows deletion of an entire object (tuple) at a time based on 'locator'.</p>
+          <p>Objectbrowser is for viewing and saving data in JSON format.  The data is saved in a front-end database (`seisdb` is the default) in a series of collections based on each data type (for example expenses are stored in the `expenses` collection and A/R is stored in the `receivables` collection).  Since Objectbrowser saves to the same database as the form components, a properly formatted object saved there could become data in one of the display components.</p>
+          <p>Viewdesk is a tool for looking at existing data, based on searching by database and collection name.  So this tool can be used to browse the data created by the forms or other data created by Objectbrowser.</p>
+          <p>Edit is Viewdesk with an editing plugin included.  It allows specific values in the databsase to be edited based on the tuple's 'locator' (ID field) and object data.</p>
+          <p>Delete is Viewdesk with a deletion plugin included.  It allows deletion of an entire object (tuple) at a time based on the locator property.</p>
           <p>For now all the components mount at the beginning and the tabs are pre-loaded.  This behavior may change over time so the data can be refreshed faster; for now, to see your new data you may have to push the refresh button.</p>
           
           <div id="psuhthebutton">
-            <button id="splash-refresh-link" className="qw"><a onClick={reloadOnce} href="#">Refresh Data()</a></button>
+          <a onClick={reloadOnce} href="#"><button id="splash-refresh-link" className="qw">Refresh Data</button></a>
           </div>
-          <p>This is a <b>preview version</b> of Quarter.</p>
+          <p>This is a <b>preview version</b> of Quarter (v0.10).</p>
         </aside>
       </section>
       <style>

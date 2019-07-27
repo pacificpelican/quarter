@@ -8,17 +8,17 @@ import Payer from "./payer";
 export default class Accountspayableform extends Component {
   render() {
     return (
-      <div id="basicComponentDiv">
+      <div id="basicComponentDiv" className="apForm">
         <Payer />
         <style global>
           {`
-            div.apple-picker-header {
+            div.apForm div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;
             }
-            div.apple-picker-content {
+            div.apForm div.apple-picker-content {
                 font-family: "Hack", "Fira Code", "Menlo", monospace;
             }
-            input {
+            div.apForm input {
               padding: .5em .6em;
               margin-bottom: 0.3em;
               margin-top: 0.2em;

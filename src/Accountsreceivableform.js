@@ -8,17 +8,17 @@ import Receiver from "./receiver";
 export default class Accountsreceivableform extends Component {
   render() {
     return (
-      <div id="basicComponentDiv">
+      <div id="basicComponentDiv" className="arForm">
         <Receiver />
         <style global>
           {`
-            div.apple-picker-header {
+            div.arForm div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;
             }
-            div.apple-picker-content {
+            div.arForm div.apple-picker-content {
                 font-family: "Hack", "Fira Code", "Menlo", monospace;
             }
-            input {
+            div.arForm input {
               display: inline-block;
               border: 1px solid #ccc;
               box-shadow: inset 0 1px 3px #ddd;
@@ -26,13 +26,13 @@ export default class Accountsreceivableform extends Component {
               vertical-align: middle;
               box-sizing: border-box;
             }
-            select {
+            div.arForm select {
               height: 2.25em;
               border: 1px solid #ccc;
               background-color: #fff;
               -webkit-writing-mode: horizontal-tb !important;
             }
-            input, select {
+            div.arForm input, div.arForm select {
               padding: .5em .6em;
               margin-bottom: 0.3em;
               margin-top: 0.2em;

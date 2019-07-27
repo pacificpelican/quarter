@@ -8,35 +8,35 @@ import Clienter from "./clienter";
 export default class Clientsform extends Component {
   render() {
     return (
-      <div id="basicComponentDiv">
+      <div id="basicComponentDiv" className="clientsForm">
         <Clienter />
         <style global>
           {`
-            div.apple-picker-header {
+            div.clientsForm div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;
             }
-            div.apple-picker-content {
+            div.clientsForm div.apple-picker-content {
                 font-family: "Hack", "Fira Code", "Menlo", monospace;
             }
-            input {
+            div.clientsForm input {
               border: 1px solid #ccc;
               box-shadow: inset 0 1px 3px #ddd;
               border-radius: 4px;
               vertical-align: middle;
               box-sizing: border-box;
             }
-            select {
+            div.clientsForm select {
               height: 2.25em;
               border: 1px solid #ccc;
               background-color: #fff;
               -webkit-writing-mode: horizontal-tb !important;
             }
-            textarea {
+            div.clientsForm textarea {
               width: calc(15vw + 15rem);
               height: 30vh;
               border: 1px solid #ccc;
             }
-            input, select, textarea {
+            div.clientsForm input, div.clientsForm select, div.clientsForm textarea {
               padding: .5em .6em;
               margin-bottom: 0.3em;
               margin-top: 0.2em;

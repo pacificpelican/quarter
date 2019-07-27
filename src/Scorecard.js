@@ -1,0 +1,154 @@
+import React, { useEffect, useState } from "react";
+
+import runDbLookup from "./rundblookup";
+import Textframe from "./textframe";
+import Orgname from "./Orgname";
+
+let expenseTotal = 0;
+let revenueTotal = 0;
+let payablesTotal = 0;
+let receivablesTotal = 0;
+let milesTotal = 0;
+let hoursTotal = 0;
+
+export default function Scorecard() {
+
+  const [count, setCount] = useState(0);
+  const [revenue, setRevenue] = useState(0);
+  const [payables, setPayables] = useState(0);
+  const [receivables, setReceivables] = useState(0);
+
+  const [hours, setHours] = useState(0);
+  const [miles, setMiles] = useState(0);
+
+  function getTotalExpenses(myReturn) {
+    let expT = expenseTotal;
+    myReturn.map(function (interVal) {
+      console.log(
+        "interVal.value.amount: " + interVal.value.amount
+      );
+      // //milesArray.push(Number(interVal.value.amount));
+      console.log("adding to expenseTotal: " + interVal.value.amount);
+      expT = Number(expT) + Number(interVal.value.amount);
+    })
+    console.log('returning expenseTotal: ' + expT);
+    //  setCount(Number(expT));
+    return expT;
+  }
+
+  function getTotalRevenues(myReturn) {
+    let expT = 0;
+    myReturn.map(function (interVal) {
+      console.log(
+        "interVal.value.amount: " + interVal.value.amount
+      );
+      // //milesArray.push(Number(interVal.value.amount));
+      console.log("adding to revenueTotal: " + interVal.value.amount);
+      expT = Number(expT) + Number(interVal.value.amount);
+    })
+    console.log('returning revenueTotal: ' + expT);
+    //  setCount(Number(expT));
+    return expT;
+  }
+
+  function getTotalPayables(myReturn) {
+    let expT = 0;
+    myReturn.map(function (interVal) {
+      console.log("adding to payablessTotal: " + interVal.value.amount);
+      expT = Number(expT) + Number(interVal.value.amount);
+    })
+    return expT;
+  }
+
+  function getTotalReceivables(myReturn) {
+    let expT = 0;
+    myReturn.map(function (interVal) {
+      console.log("adding to receivablesTotal: " + interVal.value.amount);
+      expT = Number(expT) + Number(interVal.value.amount);
+    })
+    return expT;
+  }
+
+  function getTotalMiles(myReturn) {
+    let expT = 0;
+    myReturn.map(function (interVal) {
+      console.log("adding to milesTotal: " + interVal.value.miles);
+      expT = Number(expT) + Number(interVal.value.miles);
+    })
+    return expT;
+  }
+
+  function getTotalHours(myReturn) {
+    let expT = 0;
+    myReturn.map(function (interVal) {
+      console.log("adding to hoursTotal: " + interVal.value.timeWorked);
+      expT = Number(expT) + Number(interVal.value.timeWorked);
+    })
+    return expT;
+  }
+
+  useEffect(() => {
+    let expensesArray = runDbLookup('expenses', 'seisdb');
+    expenseTotal = getTotalExpenses(expensesArray);
+    setCount(Number(expenseTotal));
+
+    let revenuesArray = runDbLookup('revenues', 'seisdb');
+    revenueTotal = getTotalRevenues(revenuesArray);
+    console.log("setting revenue at " + revenueTotal);
+    setRevenue(Number(revenueTotal));
+
+    // console.log(expensesArray);
+
+    let payablesArray = runDbLookup('payables', 'seisdb');
+    payablesTotal = getTotalPayables(payablesArray);
+    setPayables(Number(payablesTotal));
+
+    let receivablesArray = runDbLookup('receivables', 'seisdb');
+    receivablesTotal = getTotalReceivables(receivablesArray);
+    setReceivables(Number(receivablesTotal));
+
+    let milesArray = runDbLookup('miles', 'seisdb');
+    milesTotal = getTotalMiles(milesArray);
+    setMiles(Number(milesTotal));
+
+    let hoursArray = runDbLookup('timesheet', 'seisdb');
+    hoursTotal = getTotalHours(hoursArray);
+    setHours(Number(hoursTotal));
+
+  }, [])
+
+  return (
+    <React.Fragment>
+      <Textframe />
+
+      <div id="Scorecard">
+        <h4>Overall Totals</h4>
+        <ul id="totalsIncome">
+          <li className="totalsList"><span id="revenuesTotal">Revenue: {revenue}</span></li>
+          <li className="totalsList"><span id="expensesTotal">Expenses: {count}</span></li>
+          <li className="totalsList"><span className="totalTotal"  id="expensesTotal">Unadjusted Income: {Number(revenue - count)}</span></li>
+        </ul>
+        <ul id="totalsCredits">
+          <li className="totalsList"><span id="receivablesTotal">Receivables: {receivables}</span></li>
+          <li className="totalsList"><span id="payablesTotal">Payables: {payables}</span></li>
+          <li className="totalsList"><span className="totalTotal">Unadjusted Debt: {Number(payables - receivables)}</span></li>
+        </ul>
+        <ul id="totalsTracking">
+          <li className="totalsList"><span id="hoursTotal">Hours: {hours}</span></li>
+          <li className="totalsList"><span id="milesTotal">Miles: {miles}</span></li>
+        </ul>
+        <style>
+          {`
+          div#Scorecard {
+            padding-left: calc(2vw + 5px);
+          }
+          span.totalTotal {
+            font-style: italic;
+          } 
+        `}
+        </style>
+      </div>
+      <Orgname />
+    </React.Fragment>
+  )
+}

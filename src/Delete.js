@@ -2,7 +2,6 @@
 //  Delete.js
 //  via Seis, mlBench & danmckeown.info
 import React, { Component } from "react";
-//  import { withRouter } from 'next/router';
 
 import { Button } from '@smooth-ui/core-sc';
 import Card from '@material-ui/core/Card';

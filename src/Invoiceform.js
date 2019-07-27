@@ -8,29 +8,29 @@ import Invoicer from "./invoicer";
 export default class Invoiceformform extends Component {
   render() {
     return (
-      <div id="basicComponentDiv">
+      <div id="basicComponentDiv" className="invoiceForm">
         <Invoicer />
         <style>
           {`
-            input {
+            div.invoiceForm input {
               border: 1px solid #ccc;
               box-shadow: inset 0 1px 3px #ddd;
               border-radius: 4px;
               vertical-align: middle;
               box-sizing: border-box;
             }
-            select {
+            div.invoiceForm select {
               height: 2.25em;
               border: 1px solid #ccc;
               background-color: #fff;
               -webkit-writing-mode: horizontal-tb !important;
             }
-            textarea {
+            div.invoiceForm textarea {
               width: calc(15vw + 15rem);
               height: 30vh;
               border: 1px solid #ccc;
             }
-            input, select, textarea {
+            div.invoiceForm input, div.invoiceForm select, div.invoiceForm textarea {
               padding: .5em .6em;
               margin-bottom: 0.3em;
               margin-top: 0.2em;

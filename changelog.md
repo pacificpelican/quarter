@@ -1,6 +1,8 @@
 # Changelog for [Quarter App](https://quarter.pacificio.com)
 # See also the [readme](README.md)
 
+- **v0.10.14**: Add Scorecard component with total amounts; Use cascade-scoping to make some form component CSS more specific and less leaky (especially when used in the Tabs component)
+
 - **v0.10.13**: Add Splashpage to act as new front page: includes basic summary of app features
 
 - **v0.10.12**: change Spiral into Notepad--DOM-storage based scratch pad, remove unncessary fetch command from payer and prospector and Orgform

@@ -18,13 +18,12 @@ export default class Pitcheschart extends Component {
 
   doLookupPitches(type = 'pitches') {
     let dbResult = checkDB(type, 'seisdb');
-      console.log('ran checkDB');
-      console.log(dbResult);
-      
-  
-      this.setState({ expeneseArray: dbResult.reverse() });
-  
-      return dbResult;
+    console.log('ran checkDB');
+    console.log(dbResult);
+
+    this.setState({ expeneseArray: dbResult.reverse() });
+
+    return dbResult;
   }
 
   componentDidMount() {
@@ -37,13 +36,13 @@ export default class Pitcheschart extends Component {
         <Textframe />
         <div className="apple-picker-header">apple-picker _ Pitches Data </div>
         <div id="data-container">
-        <div id="dataHeader" className="dataZone"><span className="accountrecievable-date" key="date-header">date</span><span className="accountrecievable--amount" key="amount-header">audience</span><span className="accountrecievable--description" key="accountrecievable--header">description</span><span className="accountrecievable--payee" key="payee-header">market cap</span><span className="accountrecievable--notes" key="notes-header">notes</span></div>
+          <div id="dataHeader" className="dataZone"><span className="accountrecievable-date" key="date-header">date</span><span className="accountrecievable--amount" key="amount-header">audience</span><span className="accountrecievable--description" key="accountrecievable--header">description</span><span className="accountrecievable--payee" key="payee-header">market cap</span><span className="accountrecievable--notes" key="notes-header">notes</span></div>
           {this.state.expeneseArray.map(function (interVal) {
             console.log("interVal.value.amount: " + interVal.value.amount);
             return <Pitcheschartrow interVal={interVal} />
           })}
         </div>
-       
+
         <style>{`
             :root {
               --fonts-default: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;

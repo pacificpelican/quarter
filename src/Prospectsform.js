@@ -8,17 +8,17 @@ import Prospector from "./prospector";
 export default class Prospectsform extends Component {
   render() {
     return (
-      <div id="basicComponentDiv">
+      <div id="basicComponentDiv" className="prospectsFormDiv">
         <Prospector />
         <style>
           {`
-            div.apple-picker-header {
+            div.prospectsFormDiv div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;
             }
-            div.apple-picker-content {
+            div.prospectsFormDiv div.apple-picker-content {
                 font-family: "Hack", "Fira Code", "Menlo", monospace;
             }
-            input {
+            div.prospectsFormDiv input {
               padding: .5em .6em;
               margin-bottom: 0.3em;
               margin-top: 0.2em;

@@ -37,6 +37,7 @@ import DeskDelete from "./DeskDelete";
 import DeskEdit from "./DeskEdit";
 import Notepad from "./notepad";
 import Front from "./Splashpage";
+import Scorecard from "./Scorecard";
 
 function Tabspage() {
   return (
@@ -50,6 +51,7 @@ function Tabspage() {
           <Tab>Edit</Tab>
           <Tab>Delete</Tab>
           <Tab>Notepad</Tab>
+          <Tab>Scorecard</Tab>
           <Tab>Settings</Tab>
           <Tab>Expense 🖊️</Tab>
           <Tab>Expenses 📊</Tab>
@@ -95,6 +97,9 @@ function Tabspage() {
           </TabPanel>
           <TabPanel>
             <Notepad />
+          </TabPanel>
+          <TabPanel>
+            <Scorecard />
           </TabPanel>
           <TabPanel>
             <Settings />

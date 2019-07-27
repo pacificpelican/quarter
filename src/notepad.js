@@ -60,6 +60,17 @@ class NotePadPage extends Component {
       div#notepad {
         margin-left: calc(1vw + 5px);
       }
+      div#notepad textarea {
+        width: calc(15vw + 10rem);
+        height: 30vh;
+        border: 1px solid #ccc;
+      }
+      div#notepad  input, div#notepad  select, div#notepad textarea {
+        padding: .5em .6em;
+        margin-bottom: 0.3em;
+        margin-top: 0.2em;
+        display: inline-block;
+      }
     `}</style>
         </div>
       </React.Fragment>

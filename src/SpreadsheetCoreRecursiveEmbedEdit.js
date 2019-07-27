@@ -105,25 +105,13 @@ class SpreadsheetCoreRecursiveClick extends Component {
                     >
                       {valArr[i] + " "}
                     </a>{" "}
-                    {/* <Link
-                      href={{
-                        pathname: "/View",
-                        query: {
-                          tuple: lastkey,
-                          store: theStore,
-                          table: theTable
-                        }
-                      }}
-                    >
-                      <a>🏤</a>
-                    </Link>{" "} */}
+
                     <a
                       href={`/Delete/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}
                     >
                       ❌
                     </a>
-                    {/* <span href="#" onClick={this.delete}></span> */}
-                    {/* <Link to={`/Delete/${lastkey}/${valArr[i]}/${theStore}/${theTable}/${keyArr[i]}`}>❌</Link> */}
+
                     <Edit tuple={lastkey} table={theTable} store={theStore} val={valArr[i]} objprop={keyArr[i]} />
                   </span>
                 );

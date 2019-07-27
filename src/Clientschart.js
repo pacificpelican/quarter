@@ -25,26 +25,6 @@ export default class Clientschart extends Component {
     this.setState({ expeneseArray: dbResult.reverse() });
 
     return dbResult;
-    // let that = this;
-    // let dest = "api/1/getclients/org/lovebirdsconsulting/limit/100";
-    // fetch(dest, {})
-    //   .then(function (response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       console.log(response.json);
-    //       for (var e in response.json) {
-    //         console.log(e.toString());
-    //       }
-    //       console.log(response.text);
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function (myReturn) {
-    //     console.log(myReturn);
-    //     that.setState({ expeneseArray: myReturn.reverse() });
-    //   });
   }
 
   componentDidMount() {
@@ -53,7 +33,7 @@ export default class Clientschart extends Component {
 
   render() {
     return (
-      <div id="basicComponentDiv">
+      <div id="basicComponentDiv" className="clientsChart">
         <Textframe />
         <div className="apple-picker-header">apple-picker _ Client Data </div>
         <div id="data-container">
@@ -69,31 +49,31 @@ export default class Clientschart extends Component {
               --fonts-default: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;
               --fonts-ui: "Hack", "Fira Code", "Menlo", monospace;
             }
-            div.apple-picker-header {
+            div.clientsChart div.apple-picker-header {
               font-family: var(--fonts-default, "sans-serif");
             }
-            div#data-container {
+            div.clientsChart div#data-container {
               font-family: var(--fonts-ui, "sans-serif");
             }
-            div.dataZone {
+            div.clientsChart div.dataZone {
               display: grid;
               grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
               grid-column-gap: 10px;
             }
-            div#data-container span {
+            div.clientsChart div#data-container span {
               background-color: #e8ebef;
               margin-top: 0.7rem;
               padding-left: 0.5rem;
               padding-top: 0.4rem;
               padding-bottom: 0.4rem;
             }
-            div#data-container span:nth-child(2n+1) {
+            div.clientsChart div#data-container span:nth-child(2n+1) {
               background-color: #eff3f9;
             }
-            div#data-container span:nth-child(3n) {
+            div.clientsChart div#data-container span:nth-child(3n) {
               background-color: #e8ebef;
             }
-            div#dataHeader span {
+            div.clientsChart div#dataHeader span {
               font-weight: bold;
             }
             `}</style>

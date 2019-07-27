@@ -8,35 +8,35 @@ import Revenuer from "./revanant";
 export default class Revenueform extends Component {
   render() {
     return (
-      <div className="basicComponentDivClass">
+      <div className="basicComponentDivClass" className="revenueFormDiv">
         <Revenuer />
         <style>
           {`
-            div.apple-picker-header {
+            div.revenueFormDiv div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;
             }
-            div.apple-picker-content {
+            div.revenueFormDiv div.apple-picker-content {
                 font-family: "Hack", "Fira Code", "Menlo", monospace;
             }
-            input {
+            div.revenueFormDiv input {
               border: 1px solid #ccc;
               box-shadow: inset 0 1px 3px #ddd;
               border-radius: 4px;
               vertical-align: middle;
               box-sizing: border-box;
             }
-            select {
+            div.revenueFormDiv select {
               height: 2.25em;
               border: 1px solid #ccc;
               background-color: #fff;
               -webkit-writing-mode: horizontal-tb !important;
             }
-            textarea {
+            div.revenueFormDiv textarea {
               width: calc(15vw + 15rem);
               height: 30vh;
               border: 1px solid #ccc;
             }
-            input, select, textarea {
+            div.revenueFormDiv input, div.revenueFormDiv select, div.revenueFormDiv textarea {
               padding: .5em .6em;
               margin-bottom: 0.3em;
               margin-top: 0.2em;

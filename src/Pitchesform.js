@@ -10,35 +10,35 @@ export default class Pitchesform extends Component {
 
   render() {
     return (
-      <div id="basicComponentDiv">
+      <div id="basicComponentDiv" className="pitchesForm">
         <Pitcher />
         <style>
           {`
-            div.apple-picker-header {
+            div.pitchesForm div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;
             }
-            div.apple-picker-content {
+            div.pitchesForm div.apple-picker-content {
                 font-family: "Hack", "Fira Code", "Menlo", monospace;
             }
-            input {
+            div.pitchesForm input {
               border: 1px solid #ccc;
               box-shadow: inset 0 1px 3px #ddd;
               border-radius: 4px;
               vertical-align: middle;
               box-sizing: border-box;
             }
-            select {
+            div.pitchesForm select {
               height: 2.25em;
               border: 1px solid #ccc;
               background-color: #fff;
               -webkit-writing-mode: horizontal-tb !important;
             }
-            textarea {
+            div.pitchesForm textarea {
               width: calc(15vw + 12rem);
               height: 30vh;
               border: 1px solid #ccc;
             }
-            input, select, textarea {
+            div.pitchesForm input, div.pitchesForm select, div.pitchesForm textarea {
               padding: .5em .6em;
               margin-bottom: 0.3em;
               margin-top: 0.2em;
