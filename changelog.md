@@ -1,6 +1,8 @@
 # Changelog for [Quarter App](https://quarter.pacificio.com)
 # See also the [readme](README.md)
 
+- **v0.10.12**: change Spiral into Notepad--DOM-storage based scratch pad, remove unncessary fetch command from payer and prospector
+
 - **v0.10.11**: move shared CSS from form child components into App.css, add cascade property to component CSS for form child components, add color background to below-menu-bar, update layout of Objectbrowser (default styled buttons, no unneeded margin before button, &c.)
 
 - **v0.10.10**: update button styling, update layout of Desk (renamed Viewdesk in tabs menu) and related components: use apple-picker derived header, remove old links menu; update layout CSS to include edge case elements (inputs with specific class name &c) in some form components, remove global attribute from the CSS style tags in some components

@@ -35,6 +35,7 @@ import Delete from "./Delete";
 import Settings from "./Settings";
 import DeskDelete from "./DeskDelete";
 import DeskEdit from "./DeskEdit";
+import Notepad from "./notepad";
 
 function Tabspage() {
   return (
@@ -46,7 +47,7 @@ function Tabspage() {
           <Tab>Viewdesk</Tab>
           <Tab>Edit</Tab>
           <Tab>Delete</Tab>
-          <Tab>Spiral</Tab>
+          <Tab>Notepad</Tab>
           <Tab>Settings</Tab>
           <Tab>Expense 🖊️</Tab>
           <Tab>Expenses 📊</Tab>
@@ -88,7 +89,7 @@ function Tabspage() {
             <DeskDelete />
           </TabPanel>
           <TabPanel>
-            <Spiral />
+            <Notepad />
           </TabPanel>
           <TabPanel>
             <Settings />

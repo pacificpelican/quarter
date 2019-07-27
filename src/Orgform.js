@@ -1,6 +1,5 @@
 import React, { Component } from "react";
 import Link from "next/link";
-// import { updateOrg, getOrg } from '../store'
 
 //  Orgform.js ReactJS 16.3+ component for apple-picker
 //  by Dan McKeown http://danmckeown.info copyright 2018
@@ -8,40 +7,7 @@ import Link from "next/link";
 import Orger from "./orger";
 
 class Orgform extends Component {
-  state = { Ok: true, expeneseArray: [], store: {}, orgName: '' };
-
-  constructor() {
-    super();
-    this.doLookup = this.doLookup.bind(this);
-  }
-
-  doLookup() {
-    let that = this;
-    let dest = "api/1/getorgs/limit/5";
-    fetch(dest, {})
-      .then(function (response) {
-        if (response.ok) {
-          console.log("response ok");
-          console.log(response.json);
-          for (var e in response.json) {
-            console.log(e.toString());
-          }
-          console.log(response.text);
-          return response.json();
-        }
-        throw new Error("Network did not respond.");
-        return response.blob();
-      })
-      .then(function (myReturn) {
-        console.log(myReturn);
-        that.setState({ expeneseArray: myReturn });
-        that.setState({ store: myReturn[0] });
-      });
-  }
-
-  componentDidMount() {
-    this.doLookup();
-  }
+  state = { Ok: true, orgName: '' };
 
   render() {
     return (

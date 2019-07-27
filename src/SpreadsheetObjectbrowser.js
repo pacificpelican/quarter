@@ -9,9 +9,6 @@ import eqSet from "./eqset";
 class SpreadsheetObjectbrowser extends Component {
   keyLibrary = new Set();
   lastOne = [];
-  constructor() {
-    super();
-  }
 
   goBack() {
     window.history.back();

@@ -2,9 +2,8 @@
 //  Objectbrowser.js
 //  via apple-picker, mlBench, and danmckeown.info #5
 import React, { Component } from "react";
-import { TextInput, Button, Pane } from "evergreen-ui";
+import { Pane } from "evergreen-ui";
 import SpreadsheetObjectbrowser from "./SpreadsheetObjectbrowser";
-import Headernav from "./Headernav";
 import Errorboundary from "./Errorboundary";
 
 import reloadOnce from "./reloadOnce";
@@ -80,8 +79,6 @@ class Objectbrowser extends Component {
       console.log("about to add tuple");
       console.log(newData);
       let serverObject = JSON.parse(newData);
-      // //  serverObject = JSON.parse(serverObject);
-      // console.log(serverObject);
 
       let dbObject = Object.assign(serverObject, {
         locator: Math.floor(Math.random() * locatorScale + 1),
@@ -146,66 +143,67 @@ class Objectbrowser extends Component {
     console.log("keyLibrary: " + this.keyLibrary);
 
     return (
-      <div id="deskContainer" className="mlBench-content-wrappers">
+      <React.Fragment>
         <Textframe />
-        <button id="backButton" href="#" onClick={this.goBack}>
-          ⬅️ back
+
+        <div id="deskContainer" className="mlBench-content-wrappers">
+          <button id="backButton" href="#" onClick={this.goBack}>
+            ⬅️ back
         </button>
-        {/* <Headernav /> */}
-        <h1 id="desk">
-          mlBench Objectbrowser
+          <h1 id="desk">
+            mlBench Objectbrowser
           <span id="rollLink">
-            {" "}
-            <a href="#" onClick={reloadOnce}>
-              reload()
+              {" "}
+              <a href="#" onClick={reloadOnce}>
+                reload()
             </a>
-          </span>
-        </h1>
-        <section id="user-input">
-          <span id="database">database: </span>
-          <input
-            type="string"
-            id="obj_input_db"
-            onChange={this.handleDBNameChange}
-            value={this.state.dbName}
-          />
-          <br />
-          <span id="database">table: </span>
-          <input
-            id="db_table"
-            onChange={this.handleTABLEValueChange}
-            value={this.state.userObjectAsk}
-          />
-          <br />
-          <input
-            type="object"
-            id="obj_input"
-            onChange={this.handlecValueChange}
-            value={this.state.dbdataArr}
-          />
-          <br />
-          <button onClick={this.handleLookupButton} id="lookupDB2" className="qw">
-            enter your JSON
+            </span>
+          </h1>
+          <section id="user-input">
+            <span id="database">database: </span>
+            <input
+              type="string"
+              id="obj_input_db"
+              onChange={this.handleDBNameChange}
+              value={this.state.dbName}
+            />
+            <br />
+            <span id="database">table: </span>
+            <input
+              id="db_table"
+              onChange={this.handleTABLEValueChange}
+              value={this.state.userObjectAsk}
+            />
+            <br />
+            <input
+              type="object"
+              id="obj_input"
+              onChange={this.handlecValueChange}
+              value={this.state.dbdataArr}
+            />
+            <br />
+            <button onClick={this.handleLookupButton} id="lookupDB2" className="qw">
+              enter your JSON
           </button>
-        </section>
-        <aside id="dbRequest">
-          <button id="btn-save" onClick={this.requestSaveToDatabase} className="qw">
-            Save to DB
+          </section>
+          <aside id="dbRequest">
+            <button id="btn-save" onClick={this.requestSaveToDatabase} className="qw">
+              Save to DB
           </button>
-        </aside>
-        <div id="objectCopy" className="dataReadout">
-          <Pane>
-            <details>
-              <summary>object</summary>
-              <p>{this.state.dbdataArrState}</p>
-            </details>
-          </Pane>
-        </div>
-        <Errorboundary>
-          <SpreadsheetObjectbrowser dbdataArr={this.state.dbdataArrState} />
-        </Errorboundary>
-        <Footernav />
-        <style>{`
+          </aside>
+          <div id="objectCopy" className="dataReadout">
+            <Pane>
+              <details>
+                <summary>object</summary>
+                <p>{this.state.dbdataArrState}</p>
+              </details>
+            </Pane>
+          </div>
+          <Errorboundary>
+            <SpreadsheetObjectbrowser dbdataArr={this.state.dbdataArrState} />
+          </Errorboundary>
+          <Footernav />
+          <style>{`
           h1#desk {
             font-family: Futura, "Ubuntu", "Lucida Grande", "Roboto", Helvetica,
               sans-serif;
@@ -240,7 +238,8 @@ class Objectbrowser extends Component {
             color: black !important;
           }
         `}</style>
-      </div>
+        </div>
+      </React.Fragment>
     );
   }
 }

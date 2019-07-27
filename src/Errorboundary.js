@@ -8,9 +8,6 @@ class Errorboundary extends Component {
     isError: false,
     errorMessage: ""
   };
-  constructor() {
-    super();
-  }
 
   componentDidCatch(error, info) {
     console.log(error.message);

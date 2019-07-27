@@ -6,14 +6,6 @@ import React, { Component } from "react";
 import Invoicer from "./invoicer";
 
 export default class Invoiceformform extends Component {
-  state = { Ok: true };
-
-  constructor() {
-    super();
-  }
-
-  componentDidMount() { }
-
   render() {
     return (
       <div id="basicComponentDiv">

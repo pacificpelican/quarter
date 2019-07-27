@@ -86,27 +86,7 @@ export default class Payer extends Component {
   }
 
   componentDidMount() {
-    let that = this;
-    let dest = "/api/1/getclients/org/altaredwood/limit/100";
-    fetch(dest, {}) //  idle, time-killing Fetch errand
-      .then(function (response) {
-        if (response.ok) {
-          console.log("response ok");
-          console.log(response.json);
-          for (var e in response.json) {
-            console.log(e.toString());
-          }
-          console.log(response.text);
-          that.noop();
-          return response.json();
-        }
-        throw new Error("Network did not respond.");
-        return response.blob();
-      })
-      .then(function (myReturn) {
-        console.log(myReturn);
-        that.updateOrg();
-      });
+    let that = this.updateOrg();
   }
 
   render() {
