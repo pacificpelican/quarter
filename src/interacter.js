@@ -62,19 +62,8 @@ export default class Interacter extends Component {
         " notes: " +
         this.state.notes
     );
-    //  http://localhost:3005/api/1/addexpense/amount/8/date/djm/payee/danco/description/0009/notes/9023j/org/283
+  
     event.preventDefault();
-
-    // _collection.insertOne({
-    //   audience: ctx.params.payee,
-    //   date: ctx.params.paydate,
-    //   description: ctx.params.desc,
-    //   notes: ctx.params.notes,
-    //   estimatedValueAdded: ctx.params.total,
-    //   org: ctx.params.org,
-    //   clientID: ctx.params.pid,
-    //   locator: Math.floor(Math.random() * locatorScale + 1)
-    // });
 
     let dataObj = Object.assign({}, {
       estimatedValueAdded: this.state.amount,
@@ -88,36 +77,6 @@ export default class Interacter extends Component {
     }); //  0 value
 
     saveobjecttodatabaseshallow([{...dataObj}], 'interactions', 'seisdb');
-
-    // let dest =
-    //   "/api/1/addinteraction/amount/" +
-    //   this.state.amount +
-    //   "/date/" +
-    //   this.state.amountdate +
-    //   "/client/" +
-    //   this.state.payee +
-    //   "/description/" +
-    //   this.state.desc +
-    //   "/notes/" +
-    //   this.state.notes +
-    //   "/org/" +
-    //   this.state.org +
-    //   "/prospectid/" +
-    //   this.state.prospect;
-    // let that = this;
-
-    // fetch(dest, {method: 'post'})
-    //   .then(function(response) {
-    //     if (response.ok) {
-    //       console.log("response ok");
-    //       return response.json();
-    //     }
-    //     throw new Error("Network did not respond.");
-    //     return response.blob();
-    //   })
-    //   .then(function(myReturn) {
-    //     console.log(myReturn);
-    //   });
   }
 
   updateAmount(event) {
@@ -240,7 +199,7 @@ export default class Interacter extends Component {
                   })}
                 </select>
               </section>
-              {/* <section className="expense-form" id="org"><span className="input-span">Org: </span><input type="radio" id="radioButton-roundTrip" /></section> */}
+             
               <section className="expense-form">
                 <span className="input-span" />
                 <input

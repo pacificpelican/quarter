@@ -1,7 +1,9 @@
 # Changelog for [Quarter App](https://quarter.pacificio.com)
 # See also the [readme](README.md)
 
-- **v0.10.12**: change Spiral into Notepad--DOM-storage based scratch pad, remove unncessary fetch command from payer and prospector
+- **v0.10.13**: Add Splashpage to act as new front page: includes basic summary of app features
+
+- **v0.10.12**: change Spiral into Notepad--DOM-storage based scratch pad, remove unncessary fetch command from payer and prospector and Orgform
 
 - **v0.10.11**: move shared CSS from form child components into App.css, add cascade property to component CSS for form child components, add color background to below-menu-bar, update layout of Objectbrowser (default styled buttons, no unneeded margin before button, &c.)
 

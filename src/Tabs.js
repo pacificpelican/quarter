@@ -36,6 +36,7 @@ import Settings from "./Settings";
 import DeskDelete from "./DeskDelete";
 import DeskEdit from "./DeskEdit";
 import Notepad from "./notepad";
+import Front from "./Splashpage";
 
 function Tabspage() {
   return (
@@ -43,6 +44,7 @@ function Tabspage() {
       <br />
       <Tabs>
         <TabList id="toplist">
+          <Tab>Front</Tab>
           <Tab>Objectbrowser</Tab>
           <Tab>Viewdesk</Tab>
           <Tab>Edit</Tab>
@@ -76,6 +78,9 @@ function Tabspage() {
         </TabList>
 
         <TabPanels>
+          <TabPanel>
+            <Front />
+          </TabPanel>
           <TabPanel>
             <Objectbrowser />
           </TabPanel>
