@@ -4,6 +4,8 @@ import runDbLookup from "./rundblookup";
 import Textframe from "./textframe";
 import Orgname from "./Orgname";
 
+import ReactJson from "react-json-view";
+
 let expenseTotal = 0;
 let revenueTotal = 0;
 let payablesTotal = 0;
@@ -11,9 +13,12 @@ let receivablesTotal = 0;
 let milesTotal = 0;
 let hoursTotal = 0;
 
+let expenseArrayObject = [];
+
 export default function Scorecard() {
 
-  const [count, setCount] = useState(0);
+  const [expense, setExpense] = useState(0);
+  const [expenseArray, setExpenseArray] = useState([]);
   const [revenue, setRevenue] = useState(0);
   const [payables, setPayables] = useState(0);
   const [receivables, setReceivables] = useState(0);
@@ -23,6 +28,7 @@ export default function Scorecard() {
 
   function getTotalExpenses(myReturn) {
     let expT = expenseTotal;
+    expenseArrayObject = myReturn;
     myReturn.map(function (interVal) {
       console.log(
         "interVal.value.amount: " + interVal.value.amount
@@ -33,6 +39,7 @@ export default function Scorecard() {
     })
     console.log('returning expenseTotal: ' + expT);
     //  setCount(Number(expT));
+    setExpenseArray(myReturn);
     return expT;
   }
 
@@ -90,7 +97,9 @@ export default function Scorecard() {
   useEffect(() => {
     let expensesArray = runDbLookup('expenses', 'seisdb');
     expenseTotal = getTotalExpenses(expensesArray);
-    setCount(Number(expenseTotal));
+    setExpense(Number(expenseTotal));
+  //  setExpenseArray(expenseArray);
+    expenseArrayObject = expenseArray;
 
     let revenuesArray = runDbLookup('revenues', 'seisdb');
     revenueTotal = getTotalRevenues(revenuesArray);
@@ -117,6 +126,8 @@ export default function Scorecard() {
 
   }, [])
 
+  console.log('expenseArray');
+  console.log(expenseArray);
   return (
     <React.Fragment>
       <Textframe />
@@ -124,9 +135,14 @@ export default function Scorecard() {
       <div id="Scorecard">
         <h4>Overall Totals</h4>
         <ul id="totalsIncome">
-          <li className="totalsList"><span id="revenuesTotal">Revenue: {revenue}</span></li>
-          <li className="totalsList"><span id="expensesTotal">Expenses: {count}</span></li>
-          <li className="totalsList"><span className="totalTotal"  id="expensesTotal">Unadjusted Income: {Number(revenue - count)}</span></li>
+          <li className="totalsList"><span id="revenuesTotal">Revenue: {revenue}</span>
+
+          </li>
+          <li className="totalsList"><span id="expensesTotal">Expenses: {expense}</span>
+            <article>
+              <ReactJson src={expenseArray} />
+            </article></li>
+          <li className="totalsList"><span className="totalTotal" id="expensesTotal">Unadjusted Income: {Number(revenue - expense)}</span></li>
         </ul>
         <ul id="totalsCredits">
           <li className="totalsList"><span id="receivablesTotal">Receivables: {receivables}</span></li>
