@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 
 import runDbLookup from "./rundblookup";
-import runDbLookupAll from "./rundblookupall";
+
 import Textframe from "./textframe";
 import Orgname from "./Orgname";
 
 import ReactJson from "react-json-view";
+
 
 let expenseTotal = 0;
 let revenueTotal = 0;
@@ -20,9 +21,9 @@ export default function Scorecard() {
 
   const [expense, setExpense] = useState(0);
   const [expenseArray, setExpenseArray] = useState([]);
-  const [revenue, setRevenue] = useState(0);
-  const [payables, setPayables] = useState(0);
-  const [receivables, setReceivables] = useState(0);
+  const [revenue, setRevenue] = useState([]);
+  const [payables, setPayables] = useState([]);
+  const [receivables, setReceivables] = useState([]);
 
   const [hours, setHours] = useState(0);
   const [miles, setMiles] = useState(0);
@@ -139,13 +140,17 @@ export default function Scorecard() {
     let interactionsArray = runDbLookup('clients', 'seisdb');
     setInteractions(interactionsArray);
 
-    let prospectsArray = runDbLookup('clients', 'seisdb');
+    let prospectsArray = runDbLookup('prospects', 'seisdb');
     setProspects(prospectsArray);
 
-    let PitchesArray = runDbLookup('clients', 'seisdb');
+    let PitchesArray = runDbLookup('pitches', 'seisdb');
     setPitches(PitchesArray);
 
-    let sink = {"expenses": expensesArray, "clients": clientsArray};
+    let invoicesArray = runDbLookup('invoices', 'seisdb');
+
+    let taxArray = runDbLookup('tax', 'seisdb');
+
+    let sink = { "expenses": expensesArray, "revenues": revenuesArray, "receivables": receivablesArray, "payables": payablesArray, "hours": hoursArray, "miles": milesArray, "clients": clientsArray, "interactions": interactionsArray, "prospects": prospectsArray, "pitches": PitchesArray, "invoices": invoicesArray, "tax": taxArray };
     setKitchensink(sink);
 
   }, [])
@@ -159,20 +164,21 @@ export default function Scorecard() {
       <div id="Scorecard">
         <h4>Overall Totals</h4>
         <ul id="totalsIncome">
-        <li className="totalsList"><span id="expensesTotal">All Data: {expense}</span>
+        <li className="totalsList"><span id="expensesTotal">All Data:</span>
             <article>
               <ReactJson src={kitchensink} />
             </article></li>
-          <li className="totalsList"><span id="revenuesTotal">Revenue: {revenue}</span>
+          <li className="totalsList"><span id="revenuesTotal">Revenue total: {revenue}</span>
 
           </li>
-          <li className="totalsList"><span id="expensesTotal">Expenses: {expense}</span>
-            <article>
+          <li className="totalsList"><span id="expensesTotal">Expenses total: {expense}</span>
+            {/* <article>
               <ReactJson src={expenseArray} />
-            </article></li>
+            </article> */}
+          </li>
           <li className="totalsList"><span className="totalTotal" id="expensesTotal">Unadjusted Income: {Number(revenue - expense)}</span></li>
         </ul>
-        <ul id="totalsCredits">
+        {/* <ul id="totalsCredits">
           <li className="totalsList"><span id="receivablesTotal">Receivables: {receivables}</span></li>
           <li className="totalsList"><span id="payablesTotal">Payables: {payables}</span></li>
           <li className="totalsList"><span className="totalTotal">Unadjusted Debt: {Number(payables - receivables)}</span></li>
@@ -180,7 +186,7 @@ export default function Scorecard() {
         <ul id="totalsTracking">
           <li className="totalsList"><span id="hoursTotal">Hours: {hours}</span></li>
           <li className="totalsList"><span id="milesTotal">Miles: {miles}</span></li>
-        </ul>
+        </ul> */}
         <style>
           {`
           div#Scorecard {

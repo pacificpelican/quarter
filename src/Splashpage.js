@@ -68,7 +68,7 @@ function Splash() {
           <div id="psuhthebutton">
           <a onClick={reloadOnce} href="#"><button id="splash-refresh-link" className="qw">Refresh Data</button></a>
           </div>
-          <p>This is a <b>preview version</b> of Quarter (v0.10).</p>
+          <p>This is a <b>preview version</b> of Quarter (v0.11).</p>
         </aside>
       </section>
       <style>
