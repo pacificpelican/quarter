@@ -8,6 +8,8 @@ import Support from "./Support";
 import Dan from "./Dan";
 import quarterLogo from "./quarter-logo-mini.png"
 
+import Dialhome from "./Dialhome";
+
 //  Settings.js ReactJS 16.3+ component for apple-picker
 //  by Dan McKeown http://danmckeown.info copyright 2018
 
@@ -36,6 +38,7 @@ export default class Settings extends Component {
           <img src={quarterLogo} id="qLogo" alt="Quarter Logo" />
         </p>
         <About />
+        <Dialhome />
         <Support />
 
         <br />

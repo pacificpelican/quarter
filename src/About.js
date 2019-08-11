@@ -16,7 +16,7 @@ export default function () {
         Currently this is pre-release software.  This app is being tested and developed and may change significantly both in API and design.  Not currently for use with production data.
       </section>
       <section id="coming">
-        <b>Coming soon</b>: A dial-home feature to alert about updates, data export (CSV and/or Excel and/or PDF), API integration with finanical services, subscription upgrade model
+        <b>Coming soon</b>: API integration with finanical services, subscription upgrade model
         <br />
       </section>
       <br /><br />

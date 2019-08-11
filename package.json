@@ -1,6 +1,6 @@
 {
   "name": "quarter",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "description": "accounting app | aka Quarter",
   "private": true,
   "author": "Dan McKeown <d@sf3am.com",
@@ -38,7 +38,8 @@
     "react-x-editable": "^0.0.10-beta",
     "styled-components": "4.3.2",
     "react-router-dom": "^5.0.1",
-    "react-json-view": "~1.19.1"
+    "react-json-view": "~1.19.1",
+    "@sanity/client": "^0.141.6"
   },
   "devDependencies": {
     "concurrently": "^3.6.0",
@@ -75,10 +76,10 @@
     },
     "win": {
       "target": "nsis",
-      "icon": "assets/icon.ico"
+      "icon": "dm.png"
     },
     "linux": {
-      "icon": "assets/icon.png",
+      "icon": "dm.png",
       "target": [
         "snap",
         "AppImage"
