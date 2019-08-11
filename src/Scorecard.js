@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 import runDbLookup from "./rundblookup";
+import runDbLookupAll from "./rundblookupall";
 import Textframe from "./textframe";
 import Orgname from "./Orgname";
 
@@ -25,6 +26,12 @@ export default function Scorecard() {
 
   const [hours, setHours] = useState(0);
   const [miles, setMiles] = useState(0);
+  const [clients, setClients] = useState([]);
+  const [interactions, setInteractions] = useState([]);
+  const [prospects, setProspects] = useState([]);
+  const [pitches, setPitches] = useState([]);
+
+  const [kitchensink, setKitchensink] = useState([]);
 
   function getTotalExpenses(myReturn) {
     let expT = expenseTotal;
@@ -124,6 +131,23 @@ export default function Scorecard() {
     hoursTotal = getTotalHours(hoursArray);
     setHours(Number(hoursTotal));
 
+    let clientsArray = runDbLookup('clients', 'seisdb');
+    // hoursTotal = getTotalHours(hoursArray);
+    // setHours(Number(hoursTotal));
+    setClients(clientsArray);
+
+    let interactionsArray = runDbLookup('clients', 'seisdb');
+    setInteractions(interactionsArray);
+
+    let prospectsArray = runDbLookup('clients', 'seisdb');
+    setProspects(prospectsArray);
+
+    let PitchesArray = runDbLookup('clients', 'seisdb');
+    setPitches(PitchesArray);
+
+    let sink = {"expenses": expensesArray, "clients": clientsArray};
+    setKitchensink(sink);
+
   }, [])
 
   console.log('expenseArray');
@@ -135,6 +159,10 @@ export default function Scorecard() {
       <div id="Scorecard">
         <h4>Overall Totals</h4>
         <ul id="totalsIncome">
+        <li className="totalsList"><span id="expensesTotal">All Data: {expense}</span>
+            <article>
+              <ReactJson src={kitchensink} />
+            </article></li>
           <li className="totalsList"><span id="revenuesTotal">Revenue: {revenue}</span>
 
           </li>
