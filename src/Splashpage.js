@@ -41,7 +41,7 @@ function Splash() {
 
             <li>Hours: timesheet</li>
 
-            <li>Tax: tax</li>
+            <li>Tax: taxes</li>
 
             <li>A/P: payables</li>
 

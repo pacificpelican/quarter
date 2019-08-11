@@ -137,7 +137,7 @@ export default function Scorecard() {
     // setHours(Number(hoursTotal));
     setClients(clientsArray);
 
-    let interactionsArray = runDbLookup('clients', 'seisdb');
+    let interactionsArray = runDbLookup('interactions', 'seisdb');
     setInteractions(interactionsArray);
 
     let prospectsArray = runDbLookup('prospects', 'seisdb');
@@ -148,7 +148,7 @@ export default function Scorecard() {
 
     let invoicesArray = runDbLookup('invoices', 'seisdb');
 
-    let taxArray = runDbLookup('tax', 'seisdb');
+    let taxArray = runDbLookup('taxes', 'seisdb');
 
     let sink = { "expenses": expensesArray, "revenues": revenuesArray, "receivables": receivablesArray, "payables": payablesArray, "hours": hoursArray, "miles": milesArray, "clients": clientsArray, "interactions": interactionsArray, "prospects": prospectsArray, "pitches": PitchesArray, "invoices": invoicesArray, "tax": taxArray };
     setKitchensink(sink);
