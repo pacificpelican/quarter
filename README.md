@@ -1,8 +1,6 @@
 *product name:*
-**Quarter**
+**[Quarter](https://quarter.pacificio.com)**
 
-*project name:*
-**kiwi-knife**
 *🥝🔪*
 
 *an accounting application*
@@ -35,15 +33,15 @@ You can view the [changelog.md](changelog.md) for an idea of how the app has cha
 ----
 
 <aside id="quarter-app-logo-concept">
-<svg id="wedge" height="40" width="40" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="50" cy="50" r="50"/>
-</svg>
-<svg id="wedge" height="40" width="40" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="5" cy="50" r="50"/>
-</svg>
-<svg id="wedge" height="40" width="40" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="1" cy="65" r="50"/>
-</svg>
+  <svg id="wedge" height="40" width="40" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="50"/>
+  </svg>
+  <svg id="wedge" height="40" width="40" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="5" cy="50" r="50"/>
+  </svg>
+  <svg id="wedge" height="40" width="40" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="1" cy="65" r="50"/>
+  </svg>
 </aside>
 
 ----

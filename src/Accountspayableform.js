@@ -10,7 +10,7 @@ export default class Accountspayableform extends Component {
     return (
       <div id="basicComponentDiv" className="apForm">
         <Payer />
-        <style global>
+        <style>
           {`
             div.apForm div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;

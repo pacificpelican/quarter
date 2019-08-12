@@ -3,23 +3,18 @@
 //  via mlBench & danmckeown.info
 import React, { Component } from "react";
 
-import Spreadsheet from "./SpreadsheetDelete";
-
 import Input from '@material-ui/core/Input';
 import Card from '@material-ui/core/Card';
 
-import Footernav from "./Footernav";
-
+import Spreadsheet from "./SpreadsheetDelete";
 import eqSet from "./eqset";
-
 import reloadOnce from "./reloadOnce";
-
 import runDBlookup from "./rundblookup";
-
 import noTrueArraysman from "./notruearraysman";
 
 import Textframe from "./textframe";
 import Errorboundary from "./Errorboundary";
+import Footernav from "./Footernav";
 
 const loki = require("lokijs");
 const convertObj = require("object-array-converter");
@@ -193,7 +188,7 @@ class Desk extends Component {
 
           <Footernav />
 
-          <style global>{`
+          <style>{`
           h1#desk, aside {
             font-family: Futura, "Ubuntu", "Lucida Grande", "Roboto", Helvetica,
               sans-serif;

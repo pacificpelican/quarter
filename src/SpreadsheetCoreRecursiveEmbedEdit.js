@@ -5,7 +5,6 @@ import React, { Component } from "react";
 
 // import { Link } from "react-router-dom";
 
-import Delete from "./Delete2";
 import Edit from "./Edit2";
 
 let lastkey = null;

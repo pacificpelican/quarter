@@ -10,7 +10,7 @@ export default class Clientsform extends Component {
     return (
       <div id="basicComponentDiv" className="clientsForm">
         <Clienter />
-        <style global>
+        <style>
           {`
             div.clientsForm div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;

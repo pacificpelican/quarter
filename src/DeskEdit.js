@@ -5,11 +5,9 @@ import React, { Component } from "react";
 
 import Spreadsheet from "./SpreadsheetEdit";
 
-import Button from '@material-ui/core/Button';
 import Input from '@material-ui/core/Input';
 import Card from '@material-ui/core/Card';
 
-import Headernav from "./Headernav";
 import Footernav from "./Footernav";
 
 import eqSet from "./eqset";

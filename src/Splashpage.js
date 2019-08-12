@@ -5,13 +5,9 @@ import quarterLogo from "./quarter-logo-mini.png"
 function reloadOnce() {
   console.log("about to reload");
   return window.location.reload();
-  return false;
 }
 
 function Splash() {
-  // Declare a new state variable, which we'll call "count"
-  const [count, setCount] = useState(0);
-
   return (
     <div id="splashContainer">
       <section id="scoreboard">
@@ -64,11 +60,11 @@ function Splash() {
           <p>Edit is Viewdesk with an editing plugin included.  It allows specific values in the databsase to be edited based on the tuple's 'locator' (ID field) and object data.</p>
           <p>Delete is Viewdesk with a deletion plugin included.  It allows deletion of an entire object (tuple) at a time based on the locator property.</p>
           <p>For now all the components mount at the beginning and the tabs are pre-loaded.  This behavior may change over time so the data can be refreshed faster; for now, to see your new data you may have to push the refresh button.</p>
-          
           <div id="psuhthebutton">
-          <a onClick={reloadOnce} href="#"><button id="splash-refresh-link" className="qw">Refresh Data</button></a>
+            <a onClick={reloadOnce} href="#"><button id="splash-refresh-link" className="qw">Refresh Data</button></a>
           </div>
-          <p>This is a <b>preview version</b> of Quarter (v0.11).</p>
+          <p>The 12 data sets can be exported to the clipboard as a JSON object from the Scorecard component.</p>
+          <p>This is a <b>preview version</b> of Quarter.</p>
         </aside>
       </section>
       <style>

@@ -1,6 +1,8 @@
 # Changelog for [Quarter App](https://quarter.pacificio.com)
 # See also the [readme](README.md)
 
+- **v0.01.15-v0.11.3** Add "dial-home" feature to Settings (in Dialhome component) which calls a public resource on sanity.io which is whitelisted for localhost:3000; Add (and fix) export feature to Scorecard that allows full data export as 1 large object or smaller ones using react-json-view; update icons for dev and Windows; update Mac signing configuration; update Edit UI (remove useless back buttons and remove break tag); show more data on Delete component display; replace purple-orange (old school Ubuntu more or less) menu bar gradient with more subtle grays of decreasing brightness
+
 - **v0.10.14**: Add Scorecard component with total amounts; Use cascade-scoping to make some form component CSS more specific and less leaky (especially when used in the Tabs component)
 
 - **v0.10.13**: Add Splashpage to act as new front page: includes basic summary of app features

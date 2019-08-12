@@ -2,16 +2,7 @@
 //  Delete.js
 //  via Seis, mlBench & danmckeown.info
 import React, { Component } from "react";
-//  import { withRouter } from 'next/router';
-
-import { Button } from '@smooth-ui/core-sc';
 import Card from '@material-ui/core/Card';
-
-import Headernav from "./Headernav";
-import Footernav from "./Footernav";
-
-import reloadOnce from "./reloadOnce";
-
 import deleteDataWildcard from "./deleteDataWildcard";
 
 class Delete extends Component {
@@ -75,21 +66,7 @@ class Delete extends Component {
 
     return (
       <div id="editContainer" className="mlBench-content-wrappers">
-        {/* <button id="backButton" href="#" onClick={this.goBack}>
-          ⬅️ back
-        </button>
-
-        <Headernav />
-        
-        <h1 id="desk">
-          apple-picker Object Deleter<span id="rollLink">
-            {" "}
-            <a href="#" onClick={reloadOnce}>
-              reload()
-            </a>
-          </span>
-        </h1> */}
-        
+      
         <section id="user-input">
           <button className="qw" onClick={this.handlesubmit} id="lookupDB">
             delete from DB
@@ -108,8 +85,6 @@ class Delete extends Component {
         </Card>
 
         <hr className="deleteDivider" />
-
-        {/* <Footernav /> */}
         
         <style>{`
           h1#desk, aside {

@@ -22,7 +22,7 @@ export default function Dialhome() {
   return (
     <React.Fragment>
       <aside id="oldNews">
-        <span id="current">current version: 0.11.1</span>
+        <span id="current">current version: 0.11.3</span>
       </aside>
       <div id="Dialhome">
         <span id="message">{message}</span>

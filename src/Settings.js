@@ -43,7 +43,7 @@ export default class Settings extends Component {
 
         <br />
         <Dan />
-        <style jsx global>{`
+        <style>{`
           :root {
             --fonts-default: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto",
               sans-serif;

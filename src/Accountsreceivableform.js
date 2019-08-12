@@ -10,7 +10,7 @@ export default class Accountsreceivableform extends Component {
     return (
       <div id="basicComponentDiv" className="arForm">
         <Receiver />
-        <style global>
+        <style>
           {`
             div.arForm div.apple-picker-header {
               font-family: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;

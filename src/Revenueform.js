@@ -8,7 +8,7 @@ import Revenuer from "./revanant";
 export default class Revenueform extends Component {
   render() {
     return (
-      <div className="basicComponentDivClass" className="revenueFormDiv">
+      <div id="basicComponentDivId" className="revenueFormDiv">
         <Revenuer />
         <style>
           {`

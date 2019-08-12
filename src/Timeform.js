@@ -1,5 +1,4 @@
 import React, { Component } from "react";
-import Link from "next/link";
 
 //  Timeform.js ReactJS 16.3+ component for apple-picker
 //  by Dan McKeown http://danmckeown.info copyright 2018
@@ -40,7 +39,6 @@ export default class Timeform extends Component {
               margin-top: 0.2em;
               display: inline-block;
             }
-           
           `}
         </style>
       </div>

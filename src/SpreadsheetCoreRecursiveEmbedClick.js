@@ -5,8 +5,6 @@ import React, { Component } from "react";
 
 // import { Link } from "react-router-dom";
 
-import Delete from "./Delete2";
-
 let lastkey = null;
 
 class SpreadsheetCoreRecursiveClick extends Component {

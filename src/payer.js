@@ -36,7 +36,6 @@ export default class Payer extends Component {
 
   handleSubmitExpense(event) {
     console.log('Payable data: ' + this.state.amount + " date: " + this.state.amountdate + " description: " + this.state.desc + " payee: " + this.state.payee + " notes: " + this.state.notes);
-    //  http://localhost:3005/api/1/addexpense/amount/8/date/djm/payee/danco/description/0009/notes/9023j/org/283
     event.preventDefault();
 
     let dataObj = Object.assign({}, {

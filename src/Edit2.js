@@ -2,13 +2,8 @@
 //  Edit.js
 //  via mlBench & danmckeown.info
 import React, { Component } from "react";
-//  import { withRouter } from 'next/router';
+
 import { Button, TextInput } from "grommet";
-
-import Headernav from "./Headernav";
-import Footernav from "./Footernav";
-
-import reloadOnce from "./reloadOnce";
 
 import postDataWildcard from "./postDataWildcard";
 
@@ -100,29 +95,14 @@ class Edit extends Component {
 
     return (
       <div id="editContainer" className="mlBench-content-wrappers">
-        <button id="backButton" href="#" onClick={this.goBack}>
-          ⬅️ back
-        </button>
-
-        {/* <Headernav /> */}
-
-        {/* <h1 id="desk">
-          apple-picker Object Prop Editor
-          <span id="rollLink">
-            {" "}
-            <a href="#" onClick={reloadOnce}>
-              reload()
-            </a>
-          </span>
-        </h1> */}
-
+       
         <section id="user-input">
           <TextInput
             id="crypto_output"
             onChange={this.handlecValueChange}
             value={this.state.userObjectAsk}
           />
-          <br />
+     
           <Button
             onClick={this.handlesubmit}
             id="lookupDB"

@@ -228,7 +228,7 @@ export default class Revenant extends Component {
                       "interVal.value.debtor: " + interVal.value.debtor
                     );
                     return (
-                      <option value={interVal.value.locator}>
+                      <option value={interVal.value.locator} key={interVal.value.locator}>
                         {interVal.value.debtor} {interVal.value.date}
                       </option>
                     );
@@ -245,7 +245,7 @@ export default class Revenant extends Component {
                       "interVal2.value.debtor: " + interVal2.value.debtor
                     );
                     return (
-                      <option value={interVal2.value.invoiceLocator}>
+                      <option value={interVal2.value.invoiceLocator} key={interVal2.value.locator}>
                         {interVal2.value.debtor} {interVal2.value.date}
                       </option>
                     );

@@ -28,7 +28,6 @@ export default function () {
           width: calc(10px + 3vw);
         }
       `}</style>
-
     </React.Fragment>
   )
 }

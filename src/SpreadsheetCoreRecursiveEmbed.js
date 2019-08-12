@@ -87,6 +87,8 @@ class SpreadsheetCoreRecursiveClick extends Component {
               }
             }
 
+            let evenOdd = true;
+
             for (let i = 0; i < valArr.length; i++) {
               if (typeof valArr[i] === "object") {
                 retSet.push(
@@ -101,7 +103,7 @@ class SpreadsheetCoreRecursiveClick extends Component {
               } else {
                 console.log('last key: ' + lastkey);
                 console.log('prevKey: ' + prevKey);
-                if ((lastkey !== prevKey) && (lastkey !== '') && (lastkey !== null)) {
+              //  if ((lastkey !== prevKey) && (lastkey !== '') && (lastkey !== null)) {
                   retSet.push(
                     <span key={valArr[i]} className="valSheetRow">
                       <a
@@ -110,10 +112,14 @@ class SpreadsheetCoreRecursiveClick extends Component {
                         {valArr[i] + " "}
                       </a>{" "}
                       
-                      <Delete tuple={lastkey} table={theTable} store={theStore} />
                     </span>
                   );
-                }
+              //  }
+              console.log("evenOdd: " + evenOdd);
+              if ((lastkey !== prevKey) && (lastkey !== '') && (lastkey !== null) && (evenOdd)) {
+                retSet.push(<Delete tuple={lastkey} table={theTable} store={theStore} />);
+              }
+                evenOdd = !evenOdd;
                 prevKey = lastkey;
               }
               if (i === keyArr.length - 1) {

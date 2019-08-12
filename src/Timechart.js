@@ -20,7 +20,7 @@ export default class Timechart extends Component {
     let dbResult = checkDB(type, 'seisdb');
     console.log('ran checkDB');
     console.log(dbResult);
-    
+
     this.setState({ expeneseArray: dbResult.reverse() });
 
     return dbResult;
@@ -36,14 +36,14 @@ export default class Timechart extends Component {
         <Textframe />
         <div className="apple-picker-header">apple-picker _ Time Sheet Data </div>
         <div id="data-container">
-        <div id="dataHeader" className="dataZone"><span className="expense-date" key="date-header">date</span><span className="expense-amount" key="amount-header">time</span><span className="expense-description" key="description-header">description</span><span className="expense-payee" key="payee-header">stakeholder</span><span className="expense-notes" key="notes-header">notes</span></div>
+          <div id="dataHeader" className="dataZone"><span className="expense-date" key="date-header">date</span><span className="expense-amount" key="amount-header">time</span><span className="expense-description" key="description-header">description</span><span className="expense-payee" key="payee-header">stakeholder</span><span className="expense-notes" key="notes-header">notes</span></div>
           {this.state.expeneseArray.map(function (interVal) {
             console.log("interVal.value.miles: " + interVal.value.miles);
             return <Timechartrow key={interVal.key + 1} interVal={interVal} />
           })}
         </div>
-       
-        <style global>{`
+
+        <style>{`
             :root {
               --fonts-default: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;
               --fonts-ui: "Hack", "Fira Code", "Menlo", monospace;

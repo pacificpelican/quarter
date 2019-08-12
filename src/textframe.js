@@ -3,7 +3,6 @@ import React, { Component } from "react";
 //  textframe.js ReactJS 16.3+ component for apple-picker
 //  by Dan McKeown http://danmckeown.info copyright 2018
 
-import Homelink from "./homelink";
 import newIMg from "./quarter-logo-mini.png";
 
 export default class Textframe extends Component {
@@ -43,8 +42,11 @@ export default class Textframe extends Component {
               font-family: 'Hack', 'Fira Code', 'Menlo', monospace;
             }
             div#ladder {
-              background: rgb(191,187,255);
-              background: linear-gradient(90deg, rgba(191,187,255,0.7791317210477942) 0%, rgba(255,210,133,1) 64%, rgba(189,195,215,1) 74%);
+              background: rgb(181,189,200); /* Old browsers */
+              background: -moz-linear-gradient(top, rgba(181,189,200,1) 0%, rgba(130,140,149,1) 36%, rgba(40,52,59,1) 100%); /* FF3.6-15 */
+              background: -webkit-linear-gradient(top, rgba(181,189,200,1) 0%,rgba(130,140,149,1) 36%,rgba(40,52,59,1) 100%); /* Chrome10-25,Safari5.1-6 */
+              // background: rgb(191,187,255);
+              // background: linear-gradient(90deg, rgba(191,187,255,0.7791317210477942) 0%, rgba(255,210,133,1) 64%, rgba(189,195,215,1) 74%);
               
               padding-bottom: calc(1ch);
               padding-left: calc(3vh + 10px);

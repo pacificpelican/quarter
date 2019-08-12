@@ -20,7 +20,7 @@ export default class Orger extends Component {
 
   handleSubmitExpense(event) {
     console.log('Receivable data: ' + " date: " + this.state.amountdate + " org name: " + this.state.payee);
-    //  http://localhost:3005/api/1/addexpense/amount/8/date/djm/payee/danco/description/0009/notes/9023j/org/283
+
     event.preventDefault();
 
     let dest = "/api/1/updateorg/date/" + this.state.amountdate + "/name/" + this.state.payee;
@@ -76,7 +76,7 @@ export default class Orger extends Component {
           </section>
           <Orgname />
         </div>
-        <style jsx>{`
+        <style>{`
             div.pear-content {
                 font-family: "Hack", "Fira Code", "Menlo", monospace;
             }

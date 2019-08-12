@@ -47,7 +47,7 @@ export default class Expensechart extends Component {
           })}
         </div>
 
-        <style global>{`
+        <style>{`
             :root {
               --fonts-default: "Ubuntu", "Lucida Sans", "Segoe UI", "Roboto", sans-serif;
               --fonts-ui: "Hack", "Fira Code", "Menlo", monospace;

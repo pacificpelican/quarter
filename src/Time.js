@@ -3,8 +3,6 @@ import React, { Component } from "react";
 //  Time.js ReactJS 16.3+ component for apple-picker
 //  by Dan McKeown http://danmckeown.info copyright 2018
 
-import Textframe from "./textframe";
-
 export default class Time extends Component {
   state = { Ok: true, revenueTotal: Number(0), milesArray: [] };
 
